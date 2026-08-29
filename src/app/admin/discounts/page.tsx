@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Ticket } from "lucide-react";
 import { AdminCard, AdminPage, EmptyState } from "@/components/admin/shell";
 import { DiscountDialog } from "@/components/admin/discount-dialog";
-import { repo } from "@/lib/repositories";
+import { adminRepo as repo } from "@/lib/repositories";
 import { formatAmount, formatDate, formatPKR } from "@/lib/format";
 import type { Discount } from "@/lib/domain/types";
 import { cn } from "@/lib/utils";

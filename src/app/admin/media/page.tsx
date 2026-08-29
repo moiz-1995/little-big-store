@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ExternalLink, ImageIcon, TriangleAlert } from "lucide-react";
 import { AdminPage, AdminCard, EmptyState } from "@/components/admin/shell";
 import { MediaUploader } from "@/components/admin/media-uploader";
-import { repo } from "@/lib/repositories";
+import { adminRepo as repo } from "@/lib/repositories";
 import { PHOTO_GUIDE } from "@/lib/services/media";
 import { CATEGORY_BY_ID } from "@/data/taxonomy";
 import type { MediaRole, Product } from "@/lib/domain/types";

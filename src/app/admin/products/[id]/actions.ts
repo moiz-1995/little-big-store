@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { repo } from "@/lib/repositories";
+import { adminRepo as repo } from "@/lib/repositories";
 import { requireAdmin } from "@/lib/services/require-admin";
 import type { Product, ProductSpecs, ProductStatus } from "@/lib/domain/types";
 // Type-only import: erased at build time, so no browser code follows it here.

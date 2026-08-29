@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Boxes, PackageX, TriangleAlert } from "lucide-react";
 import { AdminPage, AdminCard, EmptyState } from "@/components/admin/shell";
-import { repo } from "@/lib/repositories";
+import { adminRepo as repo } from "@/lib/repositories";
 import { CATEGORY_BY_ID } from "@/data/taxonomy";
 import { formatAmount, formatPKR, stockState } from "@/lib/format";
 import { InventoryTable, type StockRow } from "@/components/admin/inventory-table";

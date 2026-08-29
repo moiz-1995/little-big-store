@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown, ArrowUp, ShoppingCart, Users } from "lucide-react";
 import { AdminCard, AdminPage, EmptyState } from "@/components/admin/shell";
-import { repo } from "@/lib/repositories";
+import { adminRepo as repo } from "@/lib/repositories";
 import { formatPKR, initials, relativeDays } from "@/lib/format";
 import type { Customer } from "@/lib/domain/types";
 import { cn } from "@/lib/utils";

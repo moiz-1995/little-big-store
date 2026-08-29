@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { AdminPage } from "@/components/admin/shell";
 import { ProductEditor } from "@/components/admin/product-editor";
-import { repo } from "@/lib/repositories";
+import { adminRepo as repo } from "@/lib/repositories";
 import { relativeDays } from "@/lib/format";
 import { saveProduct } from "./actions";
 

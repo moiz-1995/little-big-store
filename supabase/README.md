@@ -184,11 +184,17 @@ privilege on that table at all**. There is no query, no join, no `select *` and
 no policy mistake that reaches it with the public key, because the role cannot
 open the table. Enforced by the database, as required.
 
-For the admin, `public.admin_products` is a `security_invoker` view joining the
-two, so the admin repository can read a product and its margin in one query.
-`security_invoker` means the caller's own policies still apply: a non-admin
-selecting from it sees published products with a null `cost_price`, and anon
-has no grant on the view either.
+`public.admin_products` is a `security_invoker` view joining the two, for the
+SQL editor and for anything that later reports on stock value. `security_invoker`
+means the caller's own policies still apply: a non-admin selecting from it sees
+published products with a null `cost_price`, and anon has no grant on the view
+either.
+
+The admin repository does **not** read the view — it adds a
+`product_costs(cost_price)` embed to the products select. PostgREST infers a
+table's foreign keys reliably; its inference of a view's relationships to other
+tables is a version-dependent convenience, and the same select also has to
+carry four child embeds. One code path, one relationship mechanism.
 
 ---
 
@@ -202,7 +208,7 @@ has no grant on the view either.
 | `categories`, `collections` | select all | admin writes | Nothing to protect — it is the navigation, already printed on the site. |
 | `orders`, `order_items` | **no grant, and no insert** | admin only | Real names, phone numbers, addresses and what people bought. The missing *insert* matters as much as the missing select: checkout writes with the service role after re-pricing every line, so no total ever arrives from a page a customer can edit. No delete — cancel an order, do not remove it. |
 | `customers`, `addresses` | **no grant** | admin only | Same data, aggregated — a single leak here is the whole customer list. There is no customer login in this build, so nothing needs to read it from a browser except the owner. |
-| `discounts` | **no grant**; one RPC | admin manages | A shopper needs to know whether the code they typed is real. They do not need the list, which would hand every visitor every code including one issued to a single wholesale buyer. `validate_discount(code)` answers about exactly one code, matched with `=` on an upper-cased string — never `LIKE`, so no pattern returns more than the row asked for. |
+| `discounts` | **no grant, no RPC** | admin manages | A shopper needs to know whether the code they typed is real. They do not need the list, which would hand every visitor every code including one issued to a single wholesale buyer. `validate_discount(code)` answers about exactly one code, matched with `=` on an upper-cased string — never `LIKE` — but it is granted to `service_role` only: checkout is a Server Action, no browser calls it, and an anon grant would publish it as an unauthenticated oracle that short codes (WELCOME10, EID20) can simply be guessed against. |
 | `settings` | select where `is_public` | admin reads all, writes all | The delivery fee is public. A payment provider key is not, and would otherwise sit in the same table. |
 | `admins` | **no grant** | own row, or all rows if admin | No insert, update or delete policy exists: **an admin cannot mint another admin from the browser.** Adding staff is a service-role action the owner takes deliberately. |
 | `storage.objects` (`product-media`) | select | insert/update/delete if admin | Product photography is served to every visitor from the CDN — a signed URL per image only adds latency. Uploading is the staff member's job and nobody else's. |
@@ -216,29 +222,77 @@ also accepts a row in `public.admins`; either is sufficient.
 is server-only: it is not a key with more permissions, it is a key with none of
 these checks.
 
-### Brute force is still possible on the discount RPC
+### Functions start from nothing, the way tables do
 
-`validate_discount` cannot be enumerated, but it can be guessed at, and so can
-checkout. Rate-limit both at the edge (plan §4.5). These files do not.
+PostgreSQL grants `EXECUTE` on every new function to `PUBLIC`, and PostgREST
+publishes anything `anon` can execute as an RPC at `/rest/v1/rpc/<name>`. Left
+at the default, `POST /rest/v1/rpc/next_order_number` lets any visitor spin the
+shop's order numbering as far as they like, and the owner's next real sale is
+`LB-4823911`. So 0002 revokes `EXECUTE` on all functions in `public` from
+`PUBLIC`, `anon` and `authenticated`, sets the same as a default privilege, and
+grants back only what is actually called:
+
+| Function | Who may execute it | Why |
+|---|---|---|
+| `is_admin()`, `is_published_product(text)` | anon, authenticated, service_role | Evaluated inside RLS policies as the querying role. |
+| `new_id()`, `next_order_number()` | authenticated, service_role | Column `DEFAULT`s are evaluated as the *inserting* role. anon inserts nothing anywhere, so anon needs neither. |
+| `validate_discount(text)` | service_role | See below. |
+| `place_order(jsonb, jsonb)`, `save_product(jsonb)` | service_role | `SECURITY DEFINER` write paths. A browser-reachable grant would be a way around every policy in this file. |
+| the trigger functions, `product_search_document()`, `product_search_text()` | nobody | `EXECUTE` on a trigger function is checked when the trigger is *created*, not when it fires, and the search helpers are only called from inside `SECURITY DEFINER` triggers. |
+
+### Guessing is still possible against checkout
+
+`validate_discount` is no longer reachable with the anon key, so a code cannot
+be guessed at directly any more. Checkout still can be — it is a Server Action
+and it applies a code. Rate-limit it at the edge (plan §4.5). These files do
+not.
 
 ---
 
 ## What the repository layer needs to know
 
-For whoever writes `src/lib/repositories/supabase.ts`:
+What `src/lib/repositories/supabase-catalog.ts` and `supabase-commerce.ts` do,
+and why:
 
-- `Product.costPrice` is **not** on `products`. Read it from
-  `public.admin_products` (or join `product_costs`) on admin paths only, and
-  write it to `product_costs` — `saveProduct` in
-  `src/app/admin/products/[id]/actions.ts` does set it.
-- `DiscountRepository.getByCode` is `rpc('validate_discount', { p_code })`,
-  not a select. It returns at most one row, and it also filters on
-  `expires_at`, which the Phase-1 mock did not.
+- **There are two product repositories, not one**, and
+  `src/lib/repositories/index.ts` has to export both. A single one cannot serve
+  both audiences: the storefront must not see drafts or cost prices, and the
+  admin lists drafts and prints margins.
+
+  ```ts
+  export const repo: Repositories = supabase ? supabaseRepositories : mockRepositories;
+  // /admin only. Service role: drafts, archived products, cost prices.
+  export const adminRepo: Repositories = supabase ? supabaseAdminRepositories : mockRepositories;
+  ```
+
+  Deciding per request from the signed-in user's admin claim was considered and
+  rejected — it makes every storefront read cookie-dependent and therefore
+  uncacheable, and the first admin to browse the shop would render shelves
+  whose RSC payloads carry cost prices. Which repository a route gets is a
+  property of the route.
+
+- `Product.costPrice` is **not** on `products`. The admin select adds a
+  `product_costs(cost_price)` embed; the public select does not mention the
+  table at all, so no storefront render can carry a margin however a component
+  is written. It is written by `save_product()`, as its own upsert — and a
+  `costPrice` cleared in the admin deletes the row.
+- `ProductRepository.save` is `rpc('save_product', { payload })`, not a
+  sequence of upserts and deletes. See `0004_save_product.sql`.
+- `DiscountRepository.getByCode` reads `discounts` with the service-role key.
+  `validate_discount()` is the same query as a function and is granted to
+  `service_role` only; either is fine from a Server Action, and neither is
+  reachable from a browser. Both filter on `expires_at`, which the Phase-1 mock
+  did not.
 - `products.total_stock` covers `ProductQuery.inStockOnly`;
-  `order by featured_rank asc, created_at desc` reproduces `sort: "featured"`;
-  `search_tsv @@ websearch_to_tsquery('english', term)` covers
-  `ProductQuery.search` including category names. All three are indexed. Never
-  write `total_stock` — it is trigger-maintained from `product_variants`.
+  `order by featured_rank asc, created_at desc` reproduces `sort: "featured"`
+  (the repository re-ranks in memory after the fetch, on the same expression,
+  because a `limit` has to be applied after the re-rank);
+  `search_document ilike '%term%'` covers `ProductQuery.search` including
+  category names, matching the mock's substring behaviour exactly. All are
+  indexed. Never write `total_stock`, `search_tsv` or `search_document` — all
+  three are trigger-maintained.
+- `product_images.src` is `src`, not `url` — it shadows `ProductImage.src`,
+  like every other column here shadows its domain field.
 - `orders.order_number` defaults to `next_order_number()` (`LB-1042`, …).
   Insert without one and read it back rather than reimplementing the mock's
   max-plus-one, which races.
@@ -264,7 +318,8 @@ select * from product_costs;              -- ERROR: permission denied
 select * from orders;                     -- ERROR: permission denied
 select * from customers;                  -- ERROR: permission denied
 select * from discounts;                  -- ERROR: permission denied
-select * from validate_discount('CARRY10');  -- 0 or 1 row
+select * from validate_discount('CARRY10');  -- ERROR: permission denied
+select public.next_order_number();        -- ERROR: permission denied
 select * from settings;                   -- only is_public rows
 
 rollback;
@@ -296,5 +351,7 @@ before pointing a public site at this database.
   that needs a caller-supplied key and `orders.idempotency_key` with a unique
   index — a schema change, so it belongs in a later migration here rather than
   in the function.
-- **Rate limiting** on checkout and `validate_discount`.
+- **Rate limiting** on checkout. `validate_discount` no longer needs it — anon
+  cannot execute it — but a Server Action that applies a code still can be
+  hammered.
 - **Seed data.** These files create the shape, not the contents.

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { Order, OrderStatus } from "@/lib/domain/types";
 import { ORDER_STATUS_LABEL } from "@/lib/format";
 import { PAYMENT_METHODS } from "@/lib/site";
-import { repo } from "@/lib/repositories";
+import { adminRepo as repo } from "@/lib/repositories";
 import { AdminPage } from "@/components/admin/shell";
 import { OrdersTable } from "@/components/admin/orders-table";
 

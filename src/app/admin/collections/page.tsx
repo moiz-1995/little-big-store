@@ -10,7 +10,7 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import { AdminPage, AdminCard, EmptyState } from "@/components/admin/shell";
-import { repo } from "@/lib/repositories";
+import { adminRepo as repo } from "@/lib/repositories";
 import type { Collection } from "@/lib/domain/types";
 
 export const metadata: Metadata = {

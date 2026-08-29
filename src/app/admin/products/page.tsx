@@ -6,7 +6,7 @@ import { ProductsTable, type ProductRow } from "@/components/admin/products-tabl
 import { CATEGORY_BY_ID } from "@/data/taxonomy";
 import type { Product, ProductStatus, World } from "@/lib/domain/types";
 import { totalStock } from "@/lib/format";
-import { repo } from "@/lib/repositories";
+import { adminRepo as repo } from "@/lib/repositories";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Products" };

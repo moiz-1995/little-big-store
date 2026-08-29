@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import type { OrderStatus } from "@/lib/domain/types";
 import { ORDER_STATUS_LABEL } from "@/lib/format";
-import { repo } from "@/lib/repositories";
+import { adminRepo as repo } from "@/lib/repositories";
 import { requireAdmin } from "@/lib/services/require-admin";
 
 /**
