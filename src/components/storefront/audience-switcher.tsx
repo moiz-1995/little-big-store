@@ -40,7 +40,12 @@ export function AudienceSwitcher({ className }: { className?: string }) {
           />
         )}
         <span className="relative flex items-baseline gap-1.5 whitespace-nowrap">
-          <span className="text-[0.8125rem] font-medium">{a.label}</span>
+          {/* Deliberately a step down from the main nav's 0.875rem. Two rows
+              of identically weighted links read as two navs competing; this
+              one is a status readout, so it should look like one. */}
+          <span className={cn("text-[0.75rem]", active ? "font-medium" : "font-normal")}>
+            {a.label}
+          </span>
           <span
             className={cn(
               "text-[0.6875rem] tabular-nums transition-colors",

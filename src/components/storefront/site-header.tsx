@@ -4,7 +4,13 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, Search, ShoppingBag, Heart, X, ArrowRight } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "motion/react";
 import { cn } from "@/lib/utils";
 import { LogoLockup, Monogram } from "@/components/brand/logo";
 import { useCart } from "@/lib/store/cart";
@@ -91,6 +97,7 @@ export function SiteHeader({ nav }: { nav: AudienceNav }) {
   const { totals, openCart, registerCartTarget, addPulse } = useCart();
   const { audience, setAudience } = useAudience();
 
+  const reduced = useReducedMotion();
   const [condensed, setCondensed] = useState(false);
   const [openId, setOpenId] = useState<AudienceId | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -102,6 +109,12 @@ export function SiteHeader({ nav }: { nav: AudienceNav }) {
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => registerCartTarget(cartBtnRef.current), [registerCartTarget]);
+
+  // How far down the page you are, drawn on the header's bottom edge. It
+  // replaces no chrome and adds none: the border is already there, this just
+  // colours the part you have travelled.
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 220, damping: 40, mass: 0.4 });
 
   useEffect(() => {
     const onScroll = () => setCondensed(window.scrollY > 24);
@@ -175,8 +188,11 @@ export function SiteHeader({ nav }: { nav: AudienceNav }) {
           data-active={active}
           aria-expanded={openId === id}
           className={cn(
-            "nav-link py-2 text-[0.8125rem] font-medium tracking-[0.02em] whitespace-nowrap uppercase transition-colors",
-            active && "text-world"
+            // inline-flex + leading-none so a <button> shares a baseline with
+            // the <a> beside it. Without it "All" sat two pixels low.
+            "nav-link inline-flex items-center py-2 text-[0.875rem] leading-none font-medium",
+            "tracking-[0.045em] whitespace-nowrap uppercase transition-colors duration-300",
+            active ? "text-world" : "text-foreground/75 hover:text-foreground"
           )}
         >
           {a.label}
@@ -192,9 +208,12 @@ export function SiteHeader({ nav }: { nav: AudienceNav }) {
       <header
         className={cn(
           "sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-500",
+          // A header with no edge at rest reads as part of the page rather than
+          // as the thing holding it. The hairline is always there; scrolling
+          // only firms it up and adds the lift that says "this is floating".
           condensed
-            ? "border-border bg-[var(--paper-raised)]/92 backdrop-blur-md"
-            : "border-transparent bg-[var(--paper-raised)]"
+            ? "border-border bg-[var(--paper-raised)]/92 shadow-[0_1px_24px_-12px_rgba(23,18,11,0.28)] backdrop-blur-md"
+            : "border-border/45 bg-[var(--paper-raised)]"
         )}
         onMouseLeave={scheduleClose}
       >
@@ -222,18 +241,28 @@ export function SiteHeader({ nav }: { nav: AudienceNav }) {
 
             {/* the ladder, then the household roles */}
             <nav aria-label="Shop by who it is for" className="hidden xl:block">
-              <ul className="flex items-center gap-6">
+              <ul className="flex items-center gap-7">
                 {LADDER.map((a) => (
                   <NavItem key={a.id} id={a.id} />
                 ))}
-                <li aria-hidden="true" className="h-4 w-px bg-border" />
+                <li aria-hidden="true" className="h-3.5 w-px bg-foreground/15" />
                 {HOUSEHOLD.map((a) => (
                   <NavItem key={a.id} id={a.id} />
                 ))}
+                {/* "All" is lit only when nothing is filtered. Lighting it
+                    alongside a chosen audience reads as two selections at
+                    once, when what it actually means is "no filter". */}
                 <li onMouseEnter={() => setOpenId(null)}>
                   <Link
                     href="/shop"
-                    className="nav-link py-2 text-[0.8125rem] font-medium tracking-[0.02em] uppercase"
+                    data-active={pathname === "/shop" && !audience}
+                    className={cn(
+                      "nav-link inline-flex items-center py-2 text-[0.875rem] leading-none font-medium",
+                      "tracking-[0.045em] whitespace-nowrap uppercase transition-colors duration-300",
+                      pathname === "/shop" && !audience
+                        ? "text-world"
+                        : "text-foreground/75 hover:text-foreground"
+                    )}
                   >
                     All
                   </Link>
@@ -241,7 +270,11 @@ export function SiteHeader({ nav }: { nav: AudienceNav }) {
               </ul>
             </nav>
 
-            <div className="flex items-center gap-0.5">
+            <div className="flex items-center gap-1">
+              <span
+                aria-hidden="true"
+                className="mr-2 hidden h-3.5 w-px bg-foreground/15 xl:block"
+              />
               <button
                 type="button"
                 onClick={() => setSearchOpen((v) => !v)}
@@ -286,6 +319,17 @@ export function SiteHeader({ nav }: { nav: AudienceNav }) {
             </div>
           </div>
         </div>
+
+        {/* The travelled portion of the page, on the edge the header already
+            has. Hidden under reduced motion, where a bar that tracks scrolling
+            is the kind of thing that causes trouble. */}
+        {!reduced && (
+          <motion.div
+            aria-hidden="true"
+            className="absolute inset-x-0 -bottom-px h-px origin-left bg-world"
+            style={{ scaleX: progress }}
+          />
+        )}
 
         {/* ---------------- mega menu ---------------- */}
         <AnimatePresence>
