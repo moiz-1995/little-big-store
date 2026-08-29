@@ -129,7 +129,7 @@ function StripRow({
   });
 
   return (
-    <div ref={containerRef} className="w-full overflow-hidden">
+    <div ref={containerRef} className="rail-fade w-full overflow-hidden">
       <motion.div className="inline-flex transform-gpu will-change-transform" style={{ x }}>
         {Array.from({ length: copies }).map((_, copy) => (
           <div

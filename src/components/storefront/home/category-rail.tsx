@@ -136,7 +136,7 @@ export function CategoryRail({
         onPointerCancel={endDrag}
         onClickCapture={onClickCapture}
         className={cn(
-          "hide-scrollbar snap-x snap-proximity overflow-x-auto overscroll-x-contain",
+          "rail-fade hide-scrollbar snap-x snap-proximity overflow-x-auto overscroll-x-contain",
           dragging ? "cursor-grabbing select-none" : "md:cursor-grab"
         )}
       >

@@ -1,6 +1,7 @@
 "use server";
 
 import { repo } from "@/lib/repositories";
+import { OrderPlacementError } from "@/lib/repositories/supabase-commerce";
 import { COMMERCE, PROVINCES } from "@/lib/site";
 import { isValidEmail, isValidPkPhone, normalizePkPhone } from "@/lib/format";
 import type { Order, OrderItem } from "@/lib/domain/types";
@@ -8,18 +9,17 @@ import type { Order, OrderItem } from "@/lib/domain/types";
 /**
  * Place order.
  *
- * PHASE 1 — writes to the in-memory MockOrderRepository. The order is real
- * enough to appear in /admin/orders and on the confirmation page, and it is
- * flagged `isDemo: true` so nothing downstream mistakes it for a paid sale.
- * It does not survive a server restart, and no payment is taken.
+ * Everything is validated and priced HERE, on the server. The client form
+ * validates too, but only so the customer gets a fast answer — this is the
+ * check that counts, and no amount from the browser is read.
  *
- * PHASE 2 — the body of this action becomes a Supabase transaction:
- * insert `orders` + `order_items`, decrement `product_variants.stock`,
- * and fire the WhatsApp/email confirmation. The signature does not change,
- * so the form does not change.
- *
- * Everything is validated HERE, on the server. The client form validates too,
- * but only so the customer gets a fast answer — this is the check that counts.
+ * The repository writes it. Against Supabase that is one transaction —
+ * place_order() locks the variants, re-derives every figure below from the
+ * database, writes the order and takes the stock — so this action does NOT
+ * decrement stock itself and does NOT invent an order number: the number comes
+ * from a sequence and comes back out of `create`. Against the in-memory mock
+ * the write is just a push, and the provisional number below is the one that
+ * sticks.
  */
 
 export interface PlaceOrderInput {
@@ -128,6 +128,12 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
 
   let discount = 0;
   let freeDelivery = subtotal >= COMMERCE.freeDeliveryThreshold;
+  // Only a code that actually resolved to a rule and cleared its minimum gets
+  // recorded. Recording whatever the shopper typed whenever `freeDelivery` is
+  // true meant every order over the threshold carried the shopper's typo into
+  // the database — and place_order() refuses an order whose code matches no
+  // rule, so a typo on a large order used to lose the whole sale.
+  let appliedCode: string | undefined;
   const code = input.discountCode?.trim().toUpperCase();
   if (code) {
     const rule = await repo.discounts.getByCode(code);
@@ -135,15 +141,17 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
       if (rule.type === "percent") discount = Math.round((subtotal * rule.value) / 100);
       else if (rule.type === "fixed") discount = Math.min(subtotal, rule.value);
       else freeDelivery = true;
+      // The stored spelling, not the typed one — place_order() looks the rule
+      // up again by this exact string.
+      appliedCode = rule.code;
     }
   }
 
   const deliveryFee = freeDelivery ? 0 : COMMERCE.standardDeliveryFee;
-  const orderNumber = await nextOrderNumber();
 
   const order: Order = {
     id: `o-${Date.now()}`,
-    orderNumber,
+    orderNumber: provisionalOrderNumber(),
     createdAt: new Date().toISOString(),
     customer: {
       fullName,
@@ -159,7 +167,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
     subtotal,
     deliveryFee,
     discount,
-    discountCode: discount > 0 || freeDelivery ? code : undefined,
+    discountCode: appliedCode,
     total: Math.max(0, subtotal - discount + deliveryFee),
     paymentMethod: input.paymentMethod,
     paymentStatus: input.paymentMethod === "cod" ? "cod_pending" : "unpaid",
@@ -168,30 +176,28 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
     isDemo: true,
   };
 
-  await repo.orders.create(order);
-
-  // Reserve the stock so the storefront reflects the sale immediately.
-  for (const line of input.items) {
-    const product = await repo.products.getById(line.productId);
-    const variant = product?.variants.find((v) => v.id === line.variantId);
-    if (product && variant) {
-      await repo.products.updateStock(
-        product.id,
-        variant.id,
-        Math.max(0, variant.stock - line.quantity)
-      );
+  try {
+    // The stock is taken inside this call, not after it. Reserving it here as
+    // well would decrement every variant twice.
+    const placed = await repo.orders.create(order);
+    return { ok: true, orderNumber: placed.orderNumber };
+  } catch (e) {
+    // A refusal, not a fault: the last unit went to somebody else, or a price
+    // moved while the shopper was filling the form. The message is written for
+    // them already.
+    if (e instanceof OrderPlacementError) {
+      return { ok: false, fieldErrors: {}, formError: e.message };
     }
+    throw e;
   }
-
-  return { ok: true, orderNumber };
 }
 
-/** Sequential-looking and readable over a phone call. */
-async function nextOrderNumber(): Promise<string> {
-  const existing = await repo.orders.list();
-  const highest = existing
-    .map((o) => Number(o.orderNumber.replace(/\D/g, "")))
-    .filter((n) => Number.isFinite(n))
-    .reduce((a, b) => Math.max(a, b), 1000);
-  return `LB-${highest + 1}`;
-}
+/**
+ * A label, not the order number. Supabase assigns the real one from a sequence
+ * inside place_order() — the only generator two simultaneous checkouts cannot
+ * both win — and `create` hands it back. This exists for the in-memory mock,
+ * which stores the order exactly as given, and it starts where the demo orders
+ * in src/data/orders.ts stop so nothing in the admin list collides.
+ */
+let provisional = 1041;
+const provisionalOrderNumber = () => `LB-${++provisional}`;

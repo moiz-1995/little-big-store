@@ -5,7 +5,6 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   motion,
-  useMotionTemplate,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -86,10 +85,9 @@ export function Hero({ stages }: { stages: HeroStage[] }) {
 
   const stage = stages[index] ?? stages[0];
 
-  // The glow follows the stage accent, so the colour shift is felt before it
-  // is read.
-  const glowOpacity = useTransform(p, [0, 0.5, 1], [0.5, 0.3, 0.5]);
-  const glow = useMotionTemplate`radial-gradient(closest-side, ${stage?.accentSoft ?? "#f0a03c"}, transparent)`;
+  // The accent shift is felt before it is read — but it is now carried by the
+  // ambient field in CSS rather than a motion template, so there is nothing to
+  // compute per frame here.
 
   /** Paint the theme immediately; commit the cookie once the hand comes off. */
   const preview = useCallback((i: number) => {
@@ -121,8 +119,10 @@ export function Hero({ stages }: { stages: HeroStage[] }) {
    *
    * It deliberately does NOT call preview(): preview paints the whole document
    * for the length of a drag, and a nudge nobody asked for must not leave the
-   * site claiming a choice the visitor never made. The hero re-themes anyway,
-   * because the section carries its own data-audience.
+   * site claiming a choice the visitor never made. The hero still re-themes,
+   * because the section below carries its own data-audience — though that only
+   * became true once the theme selectors stopped being html-qualified, which
+   * they were when this comment was first written.
    */
   useEffect(() => {
     if (reduced || audience || stages.length < 2) return;
@@ -148,11 +148,17 @@ export function Hero({ stages }: { stages: HeroStage[] }) {
       className="surface-ink grain relative isolate overflow-hidden"
       aria-labelledby="hero-title"
     >
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[-18%] right-[-8%] h-[54vw] w-[54vw] max-h-[760px] max-w-[760px] blur-[100px] transition-[background-image] duration-700"
-        style={{ backgroundImage: glow, opacity: glowOpacity }}
-      />
+      {/* The ambient field, in place of the old single blurred blob.
+          That blob was a 100px gaussian over a 54vw square whose gradient was
+          a motion template — so it re-rasterised on every frame of a slider
+          drag, which is the most expensive thing on the page. These lobes draw
+          their own falloff, rasterise once, and are moved by the compositor.
+          They pick up the audience accent through CSS alone. */}
+      <div className="lb-field" data-tone={stage.household ? "warm" : "cool"} aria-hidden="true">
+        <div className="lb-field__lobe lb-field__lobe--a" />
+        <div className="lb-field__lobe lb-field__lobe--b" />
+        <div className="lb-field__lobe lb-field__lobe--c" />
+      </div>
 
       <div className="shell relative grid items-center gap-12 py-14 lg:min-h-[calc(100svh-104px)] lg:grid-cols-12 lg:gap-10 lg:py-12">
         {/* ---------------- type + control ---------------- */}

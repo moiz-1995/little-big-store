@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { repo } from "@/lib/repositories";
+import { requireAdmin } from "@/lib/services/require-admin";
 
 /**
  * Saving stock counts.
@@ -10,8 +11,9 @@ import { repo } from "@/lib/repositories";
  * batch here in one go, so a mis-tap on a [+] button can never write to the
  * shop on its own.
  *
- * Phase 1 writes to the in-memory store. Phase 2 swaps `repo` for the database
- * and this file does not change.
+ * `requireAdmin()` comes first regardless: this POST is reachable from any
+ * route, `proxy.ts` never sees it, and the write below goes through the
+ * service-role client that no RLS policy constrains.
  */
 
 /** One row the owner changed on the Stock screen. */
@@ -40,6 +42,13 @@ const MAX_ROWS_PER_SAVE = 500;
 export async function updateStockLevels(
   changes: StockChange[]
 ): Promise<SaveStockResult> {
+  const refusal = await requireAdmin();
+  // Widened into this action's own result shape — nothing was written, and
+  // everything that was sent counts as skipped.
+  if (refusal) {
+    return { ...refusal, saved: 0, skipped: Array.isArray(changes) ? changes.length : 0 };
+  }
+
   if (!Array.isArray(changes) || changes.length === 0) {
     return {
       ok: false,

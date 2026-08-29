@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { repo } from "@/lib/repositories";
+import { requireAdmin } from "@/lib/services/require-admin";
 import type { Product, ProductSpecs, ProductStatus } from "@/lib/domain/types";
 // Type-only import: erased at build time, so no browser code follows it here.
 import type { ProductDraft, SaveResult } from "@/components/admin/product-editor";
@@ -10,14 +11,15 @@ import type { ProductDraft, SaveResult } from "@/components/admin/product-editor
  * Saving one product.
  *
  * A Server Action is a public POST endpoint, so nothing sent from the browser
- * is trusted: every number is re-checked and the two publishing rules are
+ * is trusted: the caller is checked against the database before anything else
+ * happens, then every number is re-checked and the two publishing rules are
  * enforced again here, not only in the form. If the browser ever manages to
  * ask for a product with no price to appear in the shop, this refuses.
  *
- * PHASE 1: `repo.products.save` writes to the in-memory store, which lives
- * only as long as the running server. The message returned below says exactly
- * that — the owner is never told something durable happened when it did not.
- * PHASE 2: the same call reaches Supabase and only this comment changes.
+ * The authorisation is not optional and cannot be delegated to `proxy.ts`:
+ * this function is reachable by a POST to any route, and it writes through the
+ * service-role client, which no RLS policy constrains. It also returns
+ * `costPrice` — see `draftOf`.
  */
 
 const STATUSES: ProductStatus[] = ["draft", "published", "archived"];
@@ -91,6 +93,9 @@ function draftOf(p: Product): ProductDraft {
 }
 
 export async function saveProduct(id: string, draft: ProductDraft): Promise<SaveResult> {
+  const refusal = await requireAdmin();
+  if (refusal) return refusal;
+
   const existing = await repo.products.getById(id);
   if (!existing) {
     return {

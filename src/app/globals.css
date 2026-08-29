@@ -100,49 +100,71 @@
 }
 
 :root {
-  /* ---- raw brand palette ---- */
-  --ink: #12161c;
-  --ink-800: #1c222b;
-  --ink-600: #39424f;
-  --ink-400: #6b7686;
-  --paper: #edebe6;
-  --paper-raised: #f6f4f0;
-  --paper-sunk: #e2dfd8;
-  --paper-cool: #e6edf0;
-  --sky: #a9d2e4;
-  --sky-deep: #4d8ba7;
-  --sage: #9db39a;
-  --sage-deep: #5f7a5d;
-  --mango: #f0a03c;
-  --mango-deep: #c2761c;
-  --coral: #e4674f;
-  --coral-deep: #b8442e;
+  /* ---- raw brand palette ----
+     One temperature. The old ramp put warm paper (hue ~88) under cold blue
+     ink (hue ~258) at three to four times the chroma, and the two cancelled
+     to grey — which is what made the whole page read drab no matter how
+     saturated the product photography was. Ink now crosses to hue ~72 and
+     paper rises to C 0.024, which is roughly where a large field stops
+     reading as off-white and starts reading as deliberately tinted. */
+  --ink: #17120b;
+  --ink-800: #2b2218;
+  --ink-600: #54483a;
+  --ink-400: #897b6a;   /* 3.52:1 on paper — decorative only, never body copy */
+  --paper: #f6ecdc;
+  --paper-raised: #fcf5ea;
+  --paper-sunk: #ebdcc8;
+  --paper-cool: #def0f4; /* the one deliberate cool surface */
+  --sky: #95d4ec;
+  --sky-deep: #1f7093;
+  --sage: #99be9d;
+  --sage-deep: #457c52;
+  --mango: #f7a232;
+  --mango-deep: #c86f13;
+  --coral: #e95d3e;
+  --coral-deep: #b6341f;
 
   /* default world = BIG (cool). Overridden by [data-world="little"] */
   --world: var(--sky-deep);
   --world-soft: var(--sky);
   --world-ink: #0f2934;
 
+  /* Accent safe to set body-size TEXT in. Raw --world is for fills, rules and
+     the dial thumb, which carry no contrast floor. 76% is what clears 4.5:1
+     in all seven themes and in the unthemed default. */
+  --world-text: color-mix(in srgb, var(--world) 76%, var(--world-ink));
+
+  /* Motion energy. Declared here so the unthemed state has a real value
+     instead of every consumer separately guessing one. */
+  --energy: 0.7;
+
+  /* Display-face variable axes. Overridden per audience. */
+  --display-wdth: 92%;
+  --display-wght: 760;
+  --display-track: -0.020;
+
   /* ---- shadcn semantic tokens ---- */
   --background: var(--paper-raised);
   --foreground: var(--ink);
-  --card: #ffffff;
+  --card: #fefaf3;              /* pure white reads as a hole punched in cream */
   --card-foreground: var(--ink);
-  --popover: #ffffff;
+  --popover: #fefaf3;
   --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: #f6f4f0;
+  --primary: var(--ink);        /* stays ink; a coloured primary is what reads SaaS */
+  --primary-foreground: #fcf5ea;
   --secondary: var(--paper-sunk);
   --secondary-foreground: var(--ink);
   --muted: var(--paper);
-  --muted-foreground: #5c6675;
+  --muted-foreground: #695b4b;
   --accent: var(--paper-cool);
   --accent-foreground: var(--ink);
-  --destructive: #c0392b;
-  --success: #3f7d53;
-  --warning: #b8791a;
-  --border: #d8d4cc;
-  --input: #cec9c0;
+  --destructive: #b6341f;
+  /* Status colours are darker than their decorative twins on purpose: these
+     are set as TEXT, often on a 15%-tinted background of themselves. */
+  --success: #356340;
+  --warning: #8f4e08;
+  --border: #dccfbd;
+  --input: #8a7a63;             /* a control boundary needs 3:1 (WCAG 1.4.11) */
   --ring: var(--ink-600);
   --chart-1: var(--sky-deep);
   --chart-2: var(--mango);
@@ -151,13 +173,13 @@
   --chart-5: var(--ink-400);
   --radius: 4px;
 
-  --sidebar: #ffffff;
+  --sidebar: #fefaf3;
   --sidebar-foreground: var(--ink);
   --sidebar-primary: var(--ink);
-  --sidebar-primary-foreground: #f6f4f0;
+  --sidebar-primary-foreground: #fcf5ea;
   --sidebar-accent: var(--paper);
   --sidebar-accent-foreground: var(--ink);
-  --sidebar-border: #e3dfd8;
+  --sidebar-border: #e5d8c6;
   --sidebar-ring: var(--ink-400);
 }
 
@@ -185,88 +207,80 @@
    of truth for TypeScript; this block is the source of truth for CSS.
    Keep them in step.
    ============================================================ */
-html[data-audience] {
+/* Note the selector: [data-audience], NOT html[data-audience].
+   Three components set data-audience on a <section> expecting local theming —
+   the hero, the header's mega-panel and the "other audiences" cards. An
+   html-qualified selector cannot match a section, so all three were inert:
+   with no cookie set, the hero section reported the :root defaults rather
+   than its own stage's theme. Dropping one token switches on theming that
+   was already written and paid for, and lets the ambient field below
+   re-theme with no JavaScript at all.
+
+   The transition stays colour-only. Do NOT add the display axes to it:
+   font-stretch, font-weight and letter-spacing are layout properties, and
+   tweening them for 700ms relayouts every heading on the page at 60fps. The
+   axes step instantly instead — across a drag through seven stops that reads
+   identically and costs one relayout rather than forty-two. */
+[data-audience] {
   transition:
     background-color 700ms var(--ease-out-expo),
     color 700ms var(--ease-out-expo);
 }
 
-html[data-audience="toddler"] {
-  --world: #d9642f;
-  --world-soft: #f2b25c;
-  --world-ink: #4a2109;
-  --paper: #fbf2e4;
-  --paper-raised: #fff9ef;
-  --paper-sunk: #f0e2cb;
-  --background: #fff9ef;
-  --radius: 14px;
-  --energy: 1;
+/* Chroma walks .039 -> .022 and lightness 95.2 -> 93.7, so paper both
+   desaturates AND densifies as the shopper ages up — surface now reinforces
+   --radius and --energy instead of ignoring them. --muted-foreground is
+   redeclared per theme and hue-matched to that theme's paper, because a warm
+   brown caption on the slate "dad" paper looks dirty. */
+
+[data-audience="toddler"] {
+  --world: #a64701;  --world-soft: #ebad5c; --world-ink: #3e1700;
+  --paper: #ffecd3;  --paper-raised: #fff5e5; --paper-sunk: #f9dcbd;
+  --background: #fff5e5; --muted-foreground: #685b4b;
+  --display-wdth: 100%; --display-wght: 800; --display-track: -0.026;
+  --radius: 14px; --energy: 1;
 }
-html[data-audience="child"] {
-  --world: #c2761c;
-  --world-soft: #f0a03c;
-  --world-ink: #3a2409;
-  --paper: #f8f1e6;
-  --paper-raised: #fffbf4;
-  --paper-sunk: #ede0cd;
-  --background: #fffbf4;
-  --radius: 10px;
-  --energy: 0.85;
+[data-audience="child"] {
+  --world: #93570c;  --world-soft: #e9b06c; --world-ink: #3b1a00;
+  --paper: #fdecd4;  --paper-raised: #fff5e5; --paper-sunk: #f4dcbf;
+  --background: #fff5e5; --muted-foreground: #685c4b;
+  --display-wdth: 98%; --display-wght: 780; --display-track: -0.024;
+  --radius: 10px; --energy: 0.85;
 }
-html[data-audience="teen"] {
-  --world: #b8442e;
-  --world-soft: #e4674f;
-  --world-ink: #3a140b;
-  --paper: #f5f1ec;
-  --paper-raised: #fdfaf6;
-  --paper-sunk: #e7dfd5;
-  --background: #fdfaf6;
-  --radius: 7px;
-  --energy: 0.7;
+[data-audience="teen"] {
+  --world: #ba3822;  --world-soft: #f06849; --world-ink: #420b04;
+  --paper: #fce9d9;  --paper-raised: #fff2e7; --paper-sunk: #f2d8c5;
+  --background: #fff2e7; --muted-foreground: #6a5a4d;
+  --display-wdth: 94%; --display-wght: 760; --display-track: -0.022;
+  --radius: 7px; --energy: 0.7;
 }
-html[data-audience="young-adult"] {
-  --world: #5f7a5d;
-  --world-soft: #9db39a;
-  --world-ink: #1c2a1b;
-  --paper: #f2f3ef;
-  --paper-raised: #fbfcf9;
-  --paper-sunk: #e2e5dc;
-  --background: #fbfcf9;
-  --radius: 6px;
-  --energy: 0.6;
+[data-audience="young-adult"] {
+  --world: #397949;  --world-soft: #96bd9a; --world-ink: #0e2513;
+  --paper: #eaedda;  --paper-raised: #f2f4e7; --paper-sunk: #dcdfc6;
+  --background: #f2f4e7; --muted-foreground: #5d604d;
+  --display-wdth: 90%; --display-wght: 740; --display-track: -0.020;
+  --radius: 6px; --energy: 0.6;
 }
-html[data-audience="adult"] {
-  --world: #4d8ba7;
-  --world-soft: #a9d2e4;
-  --world-ink: #0f2934;
-  --paper: #f1f3f4;
-  --paper-raised: #fbfcfc;
-  --paper-sunk: #e0e5e8;
-  --background: #fbfcfc;
-  --radius: 5px;
-  --energy: 0.5;
+[data-audience="adult"] {
+  --world: #166d93;  --world-soft: #8bd0ea; --world-ink: #002335;
+  --paper: #daefef;  --paper-raised: #e7f5f5; --paper-sunk: #c7e2e0;
+  --background: #e7f5f5; --muted-foreground: #4a6363;
+  --display-wdth: 87%; --display-wght: 720; --display-track: -0.018;
+  --radius: 5px; --energy: 0.5;
 }
-html[data-audience="mum"] {
-  --world: #a8563c;
-  --world-soft: #d8a184;
-  --world-ink: #3b1b10;
-  --paper: #f8f2ec;
-  --paper-raised: #fffbf7;
-  --paper-sunk: #ede0d5;
-  --background: #fffbf7;
-  --radius: 8px;
-  --energy: 0.65;
+[data-audience="mum"] {
+  --world: #ac502e;  --world-soft: #e79d7b; --world-ink: #3c1205;
+  --paper: #ffe8da;  --paper-raised: #fff2e9; --paper-sunk: #f9d7c7;
+  --background: #fff2e9; --muted-foreground: #6c594f;
+  --display-wdth: 96%; --display-wght: 760; --display-track: -0.022;
+  --radius: 8px; --energy: 0.65;
 }
-html[data-audience="dad"] {
-  --world: #3e4c59;
-  --world-soft: #8b98a3;
-  --world-ink: #131a21;
-  --paper: #f2f2f1;
-  --paper-raised: #fbfbfa;
-  --paper-sunk: #e2e3e2;
-  --background: #fbfbfa;
-  --radius: 4px;
-  --energy: 0.45;
+[data-audience="dad"] {
+  --world: #486686;  --world-soft: #8fa8c0; --world-ink: #0e1e2f;
+  --paper: #e0ecf6;  --paper-raised: #ecf4fa; --paper-sunk: #cedfea;
+  --background: #ecf4fa; --muted-foreground: #4f606d;
+  --display-wdth: 84%; --display-wght: 700; --display-track: -0.016;
+  --radius: 4px; --energy: 0.45;
 }
 
 /* A section that pins [data-world] still wins inside its own subtree: custom
@@ -275,7 +289,7 @@ html[data-audience="dad"] {
 
 .dark {
   --background: var(--ink);
-  --foreground: #f2efe9;
+  --foreground: #f4ece0;
   --card: var(--ink-800);
   --card-foreground: #f2efe9;
   --popover: var(--ink-800);
@@ -285,7 +299,7 @@ html[data-audience="dad"] {
   --secondary: #262d38;
   --secondary-foreground: #f2efe9;
   --muted: #232a34;
-  --muted-foreground: #9aa4b2;
+  --muted-foreground: #b0a494;
   --accent: #232a34;
   --accent-foreground: #f2efe9;
   --destructive: #e0705f;
@@ -439,7 +453,7 @@ html[data-audience="dad"] {
     background: var(--ink);
     color: #f2efe9;
     --border: color-mix(in srgb, #f2efe9 14%, transparent);
-    --muted-foreground: #9aa4b2;
+    --muted-foreground: #b3a998;
   }
   .surface-paper { background: var(--paper); }
   .surface-cool { background: var(--paper-cool); }
@@ -704,4 +718,140 @@ html[data-audience="dad"] {
 }
 @media (prefers-reduced-motion: reduce) {
   .lb-heart { animation: none; }
+}
+
+/* ------------------------------------------------------------------
+   Rail edge fade.
+
+   A horizontal rail that stops dead at the viewport edge reads as a
+   component that ran out of room. Fading it says "this continues", which
+   is the affordance that makes people drag it.
+
+   A mask, not stacked backdrop-filter layers: these rails are dragged with
+   a pointer, and compositing eight blurred surfaces every frame during a
+   drag is exactly where a mid-range phone drops frames.
+   ------------------------------------------------------------------ */
+.rail-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 3.5rem,
+    #000 calc(100% - 3.5rem),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 3.5rem,
+    #000 calc(100% - 3.5rem),
+    transparent 100%
+  );
+}
+@media (max-width: 640px) {
+  .rail-fade {
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 2rem), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 2rem), transparent 100%);
+  }
+}
+
+/* ==================================================================
+   AMBIENT MOTION — the moving ground the page sits on.
+
+   House rules, because ambient motion is where sites quietly become
+   unusable on a mid-range phone:
+     1. Transform and opacity only, on layers painted once. Nothing here
+        animates a background-image, a background-position, a gradient
+        stop or a filter.
+     2. No filter: blur() on an animating layer. Softness is drawn INTO
+        the gradient with extra stops, so it rasterises once and is moved
+        thereafter by the compositor alone.
+     3. Every duration divides by --energy and every amplitude multiplies
+        by it, so the persona switch changes the page's tempo and not
+        just its colour.
+
+   It re-themes with no JavaScript at all: --world-soft resolves from the
+   nearest declaring ancestor, and every section that carries a
+   data-audience now declares one.
+   ================================================================== */
+.lb-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint style;
+  --e: var(--energy, 0.7);
+  --lobe-a: var(--world-soft);
+  --lobe-b: var(--world);
+  --lobe-c: var(--world-soft);
+  opacity: calc(0.28 + var(--e) * 0.28);
+}
+.lb-field[data-tone="cool"] { --lobe-c: var(--sky); }
+.lb-field[data-tone="warm"] { --lobe-c: var(--mango); }
+
+.lb-field__lobe {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  transform: translateZ(0);
+  /* Five stops approximate a gaussian. This IS the blur, drawn once. */
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--lobe) 60%, transparent) 0%,
+    color-mix(in srgb, var(--lobe) 36%, transparent) 26%,
+    color-mix(in srgb, var(--lobe) 15%, transparent) 47%,
+    color-mix(in srgb, var(--lobe) 4%, transparent) 68%,
+    transparent 100%
+  );
+}
+.lb-field__lobe--a {
+  --lobe: var(--lobe-a);
+  width: 78vmax; height: 78vmax; top: -32vmax; right: -20vmax;
+  animation: lb-drift-a calc(46s / var(--e)) ease-in-out infinite;
+}
+.lb-field__lobe--b {
+  --lobe: var(--lobe-b);
+  width: 64vmax; height: 64vmax; bottom: -30vmax; left: -22vmax;
+  opacity: 0.7;
+  animation: lb-drift-b calc(58s / var(--e)) ease-in-out infinite;
+}
+.lb-field__lobe--c {
+  --lobe: var(--lobe-c);
+  width: 52vmax; height: 52vmax; top: 24%; left: 34%;
+  opacity: 0.5;
+  animation: lb-drift-c calc(72s / var(--e)) ease-in-out infinite;
+}
+
+/* Mid-range Android: two layers, sized off the short edge. Three 78vmax
+   lobes on a 390x844 phone would be three 1.7MB compositor textures. */
+@media (max-width: 640px) {
+  .lb-field__lobe--c { display: none; }
+  .lb-field__lobe--a { width: 120vw; height: 120vw; top: -46vw; right: -34vw; }
+  .lb-field__lobe--b { width: 104vw; height: 104vw; bottom: -44vw; left: -34vw; }
+}
+
+@keyframes lb-drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% {
+    transform: translate3d(calc(-9vmax * var(--e)), calc(6vmax * var(--e)), 0)
+      scale(calc(1 + 0.12 * var(--e)));
+  }
+}
+@keyframes lb-drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% {
+    transform: translate3d(calc(8vmax * var(--e)), calc(-5vmax * var(--e)), 0)
+      scale(calc(1 + 0.09 * var(--e)));
+  }
+}
+@keyframes lb-drift-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% {
+    transform: translate3d(calc(-6vmax * var(--e)), calc(-7vmax * var(--e)), 0)
+      scale(calc(1 + 0.14 * var(--e)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lb-field__lobe { animation: none; }
 }

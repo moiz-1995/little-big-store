@@ -4,20 +4,18 @@ import { revalidatePath } from "next/cache";
 import type { OrderStatus } from "@/lib/domain/types";
 import { ORDER_STATUS_LABEL } from "@/lib/format";
 import { repo } from "@/lib/repositories";
+import { requireAdmin } from "@/lib/services/require-admin";
 
 /**
  * The two things the owner can change about an order from the Orders screen:
  * where it has got to, and the private note attached to it.
  *
- * Phase 1 writes into the in-memory order list, so a change lasts until the
- * server restarts and no longer. The banner across the top of every admin
- * screen already says that; nothing here pretends otherwise.
- *
- * PHASE 2 — the only thing that changes is what `repo` points at. Before that
- * ships, both functions also need a server-side check that the caller really
- * is the shop owner: the /admin gate is a flag in the browser, and a server
- * action is a public POST endpoint whether or not the screen that calls it
- * was ever rendered. See BACKEND_INTEGRATION_PLAN.md.
+ * Both start with `requireAdmin()`, which is the check this file used to only
+ * ask for in a comment. A Server Function is a public POST endpoint whether or
+ * not the screen that calls it was ever rendered, it is dispatched by the
+ * `Next-Action` header rather than by route so `proxy.ts` never sees it, and
+ * `repo.orders` reads customer names, addresses and phone numbers through the
+ * service-role client with RLS bypassed.
  */
 
 export type OrderActionResult = { ok: boolean; message: string };
@@ -35,6 +33,9 @@ export async function updateOrderStatus(
   orderNumber: string,
   status: OrderStatus
 ): Promise<OrderActionResult> {
+  const refusal = await requireAdmin();
+  if (refusal) return refusal;
+
   const number = String(orderNumber ?? "").trim();
 
   if (!KNOWN_STATUSES.includes(status)) {
@@ -69,6 +70,9 @@ export async function saveInternalNote(
   orderNumber: string,
   note: string
 ): Promise<OrderActionResult> {
+  const refusal = await requireAdmin();
+  if (refusal) return refusal;
+
   const number = String(orderNumber ?? "").trim();
 
   const order = await repo.orders.getByNumber(number);

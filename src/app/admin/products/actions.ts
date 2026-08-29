@@ -2,14 +2,16 @@
 
 import { revalidatePath } from "next/cache";
 import { repo } from "@/lib/repositories";
+import { requireAdmin } from "@/lib/services/require-admin";
 import type { ProductStatus } from "@/lib/domain/types";
 
 /**
  * Product actions for the owner.
  *
- * Phase 1 writes to the in-memory store, so a change survives until the server
- * restarts and no further. The demo banner in the admin shell says so out loud
- * — nothing here pretends to be permanent.
+ * Every function here starts with `requireAdmin()`. A Server Function is
+ * dispatched by the `Next-Action` header on whatever route it is called from,
+ * so the /admin matcher in `proxy.ts` is not on the path of this POST, and the
+ * writes below run on the service-role key with RLS bypassed.
  */
 
 const ALLOWED_STATUSES: ProductStatus[] = ["published", "draft", "archived"];
@@ -29,6 +31,9 @@ export async function setProductStatus(
   productId: string,
   status: ProductStatus
 ): Promise<ProductActionResult> {
+  const refusal = await requireAdmin();
+  if (refusal) return refusal;
+
   // This runs as a public POST, so what arrives is checked rather than trusted,
   // even though the buttons on the screen only ever send these three words.
   if (!productId || !ALLOWED_STATUSES.includes(status)) {
