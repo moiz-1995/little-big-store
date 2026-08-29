@@ -169,6 +169,13 @@ export function SiteHeader({ nav }: { nav: AudienceNav }) {
     setSearchOpen(false);
   }
 
+  /** Drop the filter and show the whole shop. */
+  function clearAudience() {
+    setAudience(null);
+    setOpenId(null);
+    router.push("/shop");
+  }
+
   /** Switching the shop and going to that stage's page are the same gesture. */
   function pick(id: AudienceId) {
     setAudience(id);
@@ -188,8 +195,8 @@ export function SiteHeader({ nav }: { nav: AudienceNav }) {
           data-active={active}
           aria-expanded={openId === id}
           className={cn(
-            // inline-flex + leading-none so a <button> shares a baseline with
-            // the <a> beside it. Without it "All" sat two pixels low.
+            // inline-flex + leading-none pins every item to one baseline.
+            // "All" used to be an <a> among <button>s and sat two pixels low.
             "nav-link inline-flex items-center py-2 text-[0.875rem] leading-none font-medium",
             "tracking-[0.045em] whitespace-nowrap uppercase transition-colors duration-300",
             active ? "text-world" : "text-foreground/75 hover:text-foreground"
@@ -249,12 +256,19 @@ export function SiteHeader({ nav }: { nav: AudienceNav }) {
                 {HOUSEHOLD.map((a) => (
                   <NavItem key={a.id} id={a.id} />
                 ))}
-                {/* "All" is lit only when nothing is filtered. Lighting it
-                    alongside a chosen audience reads as two selections at
-                    once, when what it actually means is "no filter". */}
+                {/* "All" both clears the filter and goes to the full shop.
+                    It has to clear: /shop reads the audience cookie server-side
+                    too, so a link alone would land you on a page titled
+                    "Shop everything" that was still filtered — and with the
+                    "Shopping for" bar gone this is now the only way out.
+
+                    It is lit only when nothing is filtered. Lit alongside a
+                    chosen audience it reads as two selections, when what it
+                    actually means is "no filter". */}
                 <li onMouseEnter={() => setOpenId(null)}>
-                  <Link
-                    href="/shop"
+                  <button
+                    type="button"
+                    onClick={clearAudience}
                     data-active={pathname === "/shop" && !audience}
                     className={cn(
                       "nav-link inline-flex items-center py-2 text-[0.875rem] leading-none font-medium",
@@ -265,7 +279,7 @@ export function SiteHeader({ nav }: { nav: AudienceNav }) {
                     )}
                   >
                     All
-                  </Link>
+                  </button>
                 </li>
               </ul>
             </nav>

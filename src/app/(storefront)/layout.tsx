@@ -1,6 +1,5 @@
 import { CartProvider } from "@/lib/store/cart";
 import { AudienceProvider } from "@/lib/store/audience";
-import { AudienceBar } from "@/components/storefront/audience-switcher";
 import { CartDrawer } from "@/components/storefront/cart-drawer";
 import { SiteHeader, type AudienceNav } from "@/components/storefront/site-header";
 import { SiteFooter } from "@/components/storefront/site-footer";
@@ -69,7 +68,6 @@ export default async function StorefrontLayout({ children }: LayoutProps<"/">) {
         </a>
 
         <SiteHeader nav={nav} />
-        <AudienceBar />
 
         <main id="main" className="flex-1">
           {children}

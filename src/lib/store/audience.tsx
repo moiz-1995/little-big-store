@@ -6,6 +6,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useState,
   useMemo,
 } from "react";
 import { AUDIENCE_BY_ID, AUDIENCE_COOKIE, type AudienceId } from "@/lib/domain/audience";
@@ -44,13 +45,34 @@ export function AudienceProvider({
 }) {
   const router = useRouter();
 
+  /**
+   * The value cannot come straight from `initial`.
+   *
+   * `initial` is a prop of the (storefront) layout, and a client-side
+   * navigation to a sibling route REUSES that layout rather than re-running
+   * it — so after clearing the filter and pushing to /shop, `initial` still
+   * said "dad" and the nav kept an item lit for a filter that no longer
+   * existed. `router.refresh()` does re-run it, but it was racing the push.
+   *
+   * So: local state, updated optimistically, reconciled whenever the server
+   * reports something different. Adjusting state during render (rather than in
+   * an effect) is the documented React pattern for this and avoids the extra
+   * paint an effect would cost.
+   */
+  const [audience, setLocal] = useState<AudienceId | null>(initial);
+  const [seenFromServer, setSeenFromServer] = useState<AudienceId | null>(initial);
+  if (seenFromServer !== initial) {
+    setSeenFromServer(initial);
+    setLocal(initial);
+  }
+
   // Keep the attribute on <html> in step. The server already set it for the
   // first paint; this covers client-side navigations and the switcher.
   useEffect(() => {
     const root = document.documentElement;
-    if (initial) root.setAttribute("data-audience", initial);
+    if (audience) root.setAttribute("data-audience", audience);
     else root.removeAttribute("data-audience");
-  }, [initial]);
+  }, [audience]);
 
   const setAudience = useCallback(
     (id: AudienceId | null) => {
@@ -58,6 +80,8 @@ export function AudienceProvider({
       const root = document.documentElement;
       if (id) root.setAttribute("data-audience", id);
       else root.removeAttribute("data-audience");
+
+      setLocal(id);
 
       document.cookie = id
         ? `${AUDIENCE_COOKIE}=${id};path=/;max-age=${MAX_AGE};samesite=lax`
@@ -70,8 +94,8 @@ export function AudienceProvider({
   );
 
   const value = useMemo<AudienceContextValue>(
-    () => ({ audience: initial, setAudience, isPicked: initial !== null }),
-    [initial, setAudience]
+    () => ({ audience, setAudience, isPicked: audience !== null }),
+    [audience, setAudience]
   );
 
   return <AudienceContext.Provider value={value}>{children}</AudienceContext.Provider>;
