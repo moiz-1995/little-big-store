@@ -501,6 +501,15 @@
     transform: scaleX(1);
     transform-origin: left;
   }
+  /* While its panel is open an item is the subject of the whole header, so it
+     gets a heavier rule than a passing hover — otherwise the chosen audience
+     and the one being browsed are drawn identically and the header looks like
+     it has two selections. */
+  .nav-link[aria-expanded="true"]::after {
+    height: 2px;
+    transform: scaleX(1);
+    transform-origin: left;
+  }
 
   /* Masked reveal used for editorial imagery + headlines. */
   .mask-up {

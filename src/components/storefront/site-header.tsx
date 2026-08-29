@@ -409,7 +409,7 @@ function MegaPanel({
     .filter((c): c is NonNullable<typeof c> => !!c);
 
   return (
-    <div className="shell grid grid-cols-12 gap-10 py-10">
+    <div className="shell grid grid-cols-12 gap-10 py-9">
       <div className="col-span-3">
         <p className="t-eyebrow text-world">{a.label}</p>
         <p className="t-index mt-1.5 text-muted-foreground">{a.band}</p>
@@ -432,7 +432,7 @@ function MegaPanel({
             <li key={c.id}>
               <Link
                 href={`/for/${id}?category=${c.slug}`}
-                className="block py-1.5 text-[0.875rem] transition-colors hover:text-world"
+                className="block py-[0.3125rem] text-[0.875rem] text-foreground/85 transition-colors hover:text-world"
               >
                 {c.name}
               </Link>
@@ -448,23 +448,39 @@ function MegaPanel({
 
       {entry?.feature && (
         <div className="col-span-4">
-          <Link href={`/products/${entry.feature.slug}`} className="group/f block">
-            <p className="t-eyebrow mb-3 text-muted-foreground">Start here</p>
-            <div className="overflow-hidden rounded-md ring-1 ring-black/[0.06]">
+          <p className="t-eyebrow mb-3 text-muted-foreground">Start here</p>
+          {/* Portrait, matching the 4:5 every product render is shot at. The
+              card used to be a 168px-tall letterbox over that portrait, which
+              cropped away roughly four fifths of the bag — the panel's one
+              picture was showing the top of a backpack and nothing else. */}
+          <Link
+            href={`/products/${entry.feature.slug}`}
+            className="group/f flex items-center gap-4"
+          >
+            <div className="w-[104px] shrink-0 overflow-hidden rounded-md ring-1 ring-black/[0.06]">
               {/* eslint-disable-next-line @next/next/no-img-element -- fixed-size flyout thumb */}
               <img
                 src={entry.feature.image}
                 alt={entry.feature.alt}
-                width={640}
-                height={400}
+                width={420}
+                height={525}
                 loading="lazy"
-                className="h-[168px] w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/f:scale-[1.04]"
+                className="aspect-4/5 w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/f:scale-[1.05]"
               />
             </div>
-            <div className="mt-3 flex items-baseline justify-between gap-3">
-              <span className="text-[0.9375rem] font-medium">{entry.feature.name}</span>
-              <span className="text-[0.875rem] text-muted-foreground" data-numeric>
+            <div className="min-w-0">
+              <p className="text-[0.9375rem] leading-snug font-medium group-hover/f:text-world">
+                {entry.feature.name}
+              </p>
+              <p className="mt-1.5 text-[0.875rem] text-muted-foreground" data-numeric>
                 {formatPKR(entry.feature.price)}
+              </p>
+              <span className="t-index mt-3 inline-flex items-center gap-1.5 text-world">
+                View
+                <ArrowRight
+                  className="size-3 transition-transform duration-400 group-hover/f:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </span>
             </div>
           </Link>
