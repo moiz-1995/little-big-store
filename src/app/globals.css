@@ -864,3 +864,58 @@
 @media (prefers-reduced-motion: reduce) {
   .lb-field__lobe { animation: none; }
 }
+
+/* ------------------------------------------------------------------
+   SCROLL-DRIVEN FOCUS — the category rail.
+
+   Each card's scale is tied to its own position inside the rail: largest
+   as it passes the middle, easing down toward both ends. It is depth, not
+   decoration — it tells you where you are in a list longer than the
+   window, and it pairs with the mask that already fades the two edges.
+
+   Driven entirely by CSS. `view(inline)` gives each card a timeline of
+   its own progress through the horizontal scrollport, so there is no
+   scroll handler, no rAF loop, no per-frame JavaScript and no layout
+   read — the compositor does it. Verified that this still works when
+   scrollLeft is written IMPERATIVELY, which is how the pointer-drag in
+   category-rail.tsx moves the rail: scale tracked correctly across
+   direct writes of 0 / 300 / 600.
+
+   `cover` is the range where 50% is the moment the card's centre meets
+   the scrollport's centre, which is exactly the peak we want.
+
+   THE @supports GUARD IS NOT OPTIONAL. `animation: … linear both` has a
+   0s duration, so in a browser without animation-timeline the `both`
+   fill snaps every card to the 100% keyframe and the whole rail sits
+   permanently shrunk. Measured: all cards at 0.900. Inside @supports,
+   an unsupporting browser gets no animation at all, which is the
+   correct nothing.
+   ------------------------------------------------------------------ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rail-card {
+      /* How far the outermost cards fall back. Tied to --energy so the
+         toddler shop has more depth than the work shop, like every other
+         motion on the site. */
+      --rail-shrink: calc(0.055 + var(--energy, 0.7) * 0.065);
+
+      animation: lb-rail-focus linear both;
+      animation-timeline: view(inline);
+      animation-range: cover;
+      /* Cards stay on one floor line and grow upward, so the row reads as
+         depth rather than as items changing size at random. */
+      transform-origin: center bottom;
+      will-change: transform;
+    }
+  }
+}
+
+@keyframes lb-rail-focus {
+  0%,
+  100% {
+    transform: scale(calc(1 - var(--rail-shrink)));
+  }
+  50% {
+    transform: scale(1);
+  }
+}

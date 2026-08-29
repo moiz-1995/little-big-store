@@ -35,6 +35,11 @@ export type RailItem = {
  * the nearest card. And there is deliberately no `scroll-smooth`: it animates
  * every scrollLeft write, so the rail would lag behind the pointer for the
  * whole drag instead of tracking it.
+ *
+ * The scale falloff along the rail is CSS, not JavaScript — see `.rail-card` in
+ * globals.css. Each card is driven by its own `view(inline)` timeline, so it
+ * costs this component nothing per frame and keeps working while the drag
+ * handler below is writing `scrollLeft` directly.
  */
 export function CategoryRail({
   items,
@@ -142,7 +147,7 @@ export function CategoryRail({
       >
         <ul className="index-grid flex w-max gap-4 px-5 md:gap-5 md:px-10 xl:px-14">
           {items.map((it) => (
-            <li key={it.slug} className="snap-start">
+            <li key={it.slug} className="rail-card snap-start">
               <Link
                 href={it.href}
                 draggable={false}
