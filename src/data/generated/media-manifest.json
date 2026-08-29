@@ -1,0 +1,3469 @@
+{
+  "orbit-kids-backpack": [
+    {
+      "id": "orbit-kids-backpack-mango-front",
+      "src": "/products/orbit-kids-backpack/mango-front.webp",
+      "role": "front",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "orbit-kids-backpack-mango-angled",
+      "src": "/products/orbit-kids-backpack/mango-angled.webp",
+      "role": "angled",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "orbit-kids-backpack-mango-detail",
+      "src": "/products/orbit-kids-backpack/mango-detail.webp",
+      "role": "detail",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "orbit-kids-backpack-mango-scale",
+      "src": "/products/orbit-kids-backpack/mango-scale.webp",
+      "role": "scale",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "orbit-kids-backpack-mango-lifestyle",
+      "src": "/products/orbit-kids-backpack/mango-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "orbit-kids-backpack-sky-front",
+      "src": "/products/orbit-kids-backpack/sky-front.webp",
+      "role": "front",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "orbit-kids-backpack-sky-angled",
+      "src": "/products/orbit-kids-backpack/sky-angled.webp",
+      "role": "angled",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "orbit-kids-backpack-sky-detail",
+      "src": "/products/orbit-kids-backpack/sky-detail.webp",
+      "role": "detail",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "orbit-kids-backpack-sky-scale",
+      "src": "/products/orbit-kids-backpack/sky-scale.webp",
+      "role": "scale",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "orbit-kids-backpack-sky-lifestyle",
+      "src": "/products/orbit-kids-backpack/sky-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "orbit-kids-backpack-coral-front",
+      "src": "/products/orbit-kids-backpack/coral-front.webp",
+      "role": "front",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "orbit-kids-backpack-coral-angled",
+      "src": "/products/orbit-kids-backpack/coral-angled.webp",
+      "role": "angled",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "orbit-kids-backpack-coral-detail",
+      "src": "/products/orbit-kids-backpack/coral-detail.webp",
+      "role": "detail",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "orbit-kids-backpack-coral-scale",
+      "src": "/products/orbit-kids-backpack/coral-scale.webp",
+      "role": "scale",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "orbit-kids-backpack-coral-lifestyle",
+      "src": "/products/orbit-kids-backpack/coral-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    }
+  ],
+  "sprout-preschool-backpack": [
+    {
+      "id": "sprout-preschool-backpack-sage-front",
+      "src": "/products/sprout-preschool-backpack/sage-front.webp",
+      "role": "front",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "sprout-preschool-backpack-sage-angled",
+      "src": "/products/sprout-preschool-backpack/sage-angled.webp",
+      "role": "angled",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "sprout-preschool-backpack-sage-detail",
+      "src": "/products/sprout-preschool-backpack/sage-detail.webp",
+      "role": "detail",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "sprout-preschool-backpack-sage-scale",
+      "src": "/products/sprout-preschool-backpack/sage-scale.webp",
+      "role": "scale",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "sprout-preschool-backpack-sage-lifestyle",
+      "src": "/products/sprout-preschool-backpack/sage-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "sprout-preschool-backpack-coral-front",
+      "src": "/products/sprout-preschool-backpack/coral-front.webp",
+      "role": "front",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "sprout-preschool-backpack-coral-angled",
+      "src": "/products/sprout-preschool-backpack/coral-angled.webp",
+      "role": "angled",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "sprout-preschool-backpack-coral-detail",
+      "src": "/products/sprout-preschool-backpack/coral-detail.webp",
+      "role": "detail",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "sprout-preschool-backpack-coral-scale",
+      "src": "/products/sprout-preschool-backpack/coral-scale.webp",
+      "role": "scale",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "sprout-preschool-backpack-coral-lifestyle",
+      "src": "/products/sprout-preschool-backpack/coral-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    }
+  ],
+  "recess-lunch-bag": [
+    {
+      "id": "recess-lunch-bag-sky-front",
+      "src": "/products/recess-lunch-bag/sky-front.webp",
+      "role": "front",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "recess-lunch-bag-sky-angled",
+      "src": "/products/recess-lunch-bag/sky-angled.webp",
+      "role": "angled",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "recess-lunch-bag-sky-detail",
+      "src": "/products/recess-lunch-bag/sky-detail.webp",
+      "role": "detail",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "recess-lunch-bag-sky-scale",
+      "src": "/products/recess-lunch-bag/sky-scale.webp",
+      "role": "scale",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "recess-lunch-bag-sky-lifestyle",
+      "src": "/products/recess-lunch-bag/sky-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "recess-lunch-bag-mango-front",
+      "src": "/products/recess-lunch-bag/mango-front.webp",
+      "role": "front",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "recess-lunch-bag-mango-angled",
+      "src": "/products/recess-lunch-bag/mango-angled.webp",
+      "role": "angled",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "recess-lunch-bag-mango-detail",
+      "src": "/products/recess-lunch-bag/mango-detail.webp",
+      "role": "detail",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "recess-lunch-bag-mango-scale",
+      "src": "/products/recess-lunch-bag/mango-scale.webp",
+      "role": "scale",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "recess-lunch-bag-mango-lifestyle",
+      "src": "/products/recess-lunch-bag/mango-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    }
+  ],
+  "keep-insulated-lunch-box": [
+    {
+      "id": "keep-insulated-lunch-box-slate-front",
+      "src": "/products/keep-insulated-lunch-box/slate-front.webp",
+      "role": "front",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "keep-insulated-lunch-box-slate-angled",
+      "src": "/products/keep-insulated-lunch-box/slate-angled.webp",
+      "role": "angled",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "keep-insulated-lunch-box-slate-detail",
+      "src": "/products/keep-insulated-lunch-box/slate-detail.webp",
+      "role": "detail",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "keep-insulated-lunch-box-slate-scale",
+      "src": "/products/keep-insulated-lunch-box/slate-scale.webp",
+      "role": "scale",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "keep-insulated-lunch-box-slate-lifestyle",
+      "src": "/products/keep-insulated-lunch-box/slate-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "keep-insulated-lunch-box-sage-front",
+      "src": "/products/keep-insulated-lunch-box/sage-front.webp",
+      "role": "front",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "keep-insulated-lunch-box-sage-angled",
+      "src": "/products/keep-insulated-lunch-box/sage-angled.webp",
+      "role": "angled",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "keep-insulated-lunch-box-sage-detail",
+      "src": "/products/keep-insulated-lunch-box/sage-detail.webp",
+      "role": "detail",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "keep-insulated-lunch-box-sage-scale",
+      "src": "/products/keep-insulated-lunch-box/sage-scale.webp",
+      "role": "scale",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "keep-insulated-lunch-box-sage-lifestyle",
+      "src": "/products/keep-insulated-lunch-box/sage-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    }
+  ],
+  "pip-kids-bottle": [
+    {
+      "id": "pip-kids-bottle-coral-front",
+      "src": "/products/pip-kids-bottle/coral-front.webp",
+      "role": "front",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "pip-kids-bottle-coral-angled",
+      "src": "/products/pip-kids-bottle/coral-angled.webp",
+      "role": "angled",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "pip-kids-bottle-coral-detail",
+      "src": "/products/pip-kids-bottle/coral-detail.webp",
+      "role": "detail",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "pip-kids-bottle-coral-lifestyle",
+      "src": "/products/pip-kids-bottle/coral-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "pip-kids-bottle-sky-front",
+      "src": "/products/pip-kids-bottle/sky-front.webp",
+      "role": "front",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "pip-kids-bottle-sky-angled",
+      "src": "/products/pip-kids-bottle/sky-angled.webp",
+      "role": "angled",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "pip-kids-bottle-sky-detail",
+      "src": "/products/pip-kids-bottle/sky-detail.webp",
+      "role": "detail",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "pip-kids-bottle-sky-lifestyle",
+      "src": "/products/pip-kids-bottle/sky-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "pip-kids-bottle-mango-front",
+      "src": "/products/pip-kids-bottle/mango-front.webp",
+      "role": "front",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "pip-kids-bottle-mango-angled",
+      "src": "/products/pip-kids-bottle/mango-angled.webp",
+      "role": "angled",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "pip-kids-bottle-mango-detail",
+      "src": "/products/pip-kids-bottle/mango-detail.webp",
+      "role": "detail",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "pip-kids-bottle-mango-lifestyle",
+      "src": "/products/pip-kids-bottle/mango-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    }
+  ],
+  "line-up-pencil-case": [
+    {
+      "id": "line-up-pencil-case-ink-front",
+      "src": "/products/line-up-pencil-case/ink-front.webp",
+      "role": "front",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "line-up-pencil-case-ink-angled",
+      "src": "/products/line-up-pencil-case/ink-angled.webp",
+      "role": "angled",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "line-up-pencil-case-ink-detail",
+      "src": "/products/line-up-pencil-case/ink-detail.webp",
+      "role": "detail",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "line-up-pencil-case-ink-lifestyle",
+      "src": "/products/line-up-pencil-case/ink-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "line-up-pencil-case-coral-front",
+      "src": "/products/line-up-pencil-case/coral-front.webp",
+      "role": "front",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "line-up-pencil-case-coral-angled",
+      "src": "/products/line-up-pencil-case/coral-angled.webp",
+      "role": "angled",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "line-up-pencil-case-coral-detail",
+      "src": "/products/line-up-pencil-case/coral-detail.webp",
+      "role": "detail",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "line-up-pencil-case-coral-lifestyle",
+      "src": "/products/line-up-pencil-case/coral-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    }
+  ],
+  "playground-backpack": [
+    {
+      "id": "playground-backpack-ink-front",
+      "src": "/products/playground-backpack/ink-front.webp",
+      "role": "front",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "playground-backpack-ink-angled",
+      "src": "/products/playground-backpack/ink-angled.webp",
+      "role": "angled",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "playground-backpack-ink-detail",
+      "src": "/products/playground-backpack/ink-detail.webp",
+      "role": "detail",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "playground-backpack-ink-scale",
+      "src": "/products/playground-backpack/ink-scale.webp",
+      "role": "scale",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "playground-backpack-ink-lifestyle",
+      "src": "/products/playground-backpack/ink-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "playground-backpack-sky-front",
+      "src": "/products/playground-backpack/sky-front.webp",
+      "role": "front",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "playground-backpack-sky-angled",
+      "src": "/products/playground-backpack/sky-angled.webp",
+      "role": "angled",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "playground-backpack-sky-detail",
+      "src": "/products/playground-backpack/sky-detail.webp",
+      "role": "detail",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "playground-backpack-sky-scale",
+      "src": "/products/playground-backpack/sky-scale.webp",
+      "role": "scale",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "playground-backpack-sky-lifestyle",
+      "src": "/products/playground-backpack/sky-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    }
+  ],
+  "first-bell-school-set": [
+    {
+      "id": "first-bell-school-set-mango-front",
+      "src": "/products/first-bell-school-set/mango-front.webp",
+      "role": "front",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "first-bell-school-set-mango-angled",
+      "src": "/products/first-bell-school-set/mango-angled.webp",
+      "role": "angled",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "first-bell-school-set-mango-lifestyle",
+      "src": "/products/first-bell-school-set/mango-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "first-bell-school-set-sky-front",
+      "src": "/products/first-bell-school-set/sky-front.webp",
+      "role": "front",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "first-bell-school-set-sky-angled",
+      "src": "/products/first-bell-school-set/sky-angled.webp",
+      "role": "angled",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "first-bell-school-set-sky-lifestyle",
+      "src": "/products/first-bell-school-set/sky-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    }
+  ],
+  "meridian-laptop-backpack": [
+    {
+      "id": "meridian-laptop-backpack-ink-front",
+      "src": "/products/meridian-laptop-backpack/ink-front.webp",
+      "role": "front",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "meridian-laptop-backpack-ink-angled",
+      "src": "/products/meridian-laptop-backpack/ink-angled.webp",
+      "role": "angled",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "meridian-laptop-backpack-ink-detail",
+      "src": "/products/meridian-laptop-backpack/ink-detail.webp",
+      "role": "detail",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "meridian-laptop-backpack-ink-scale",
+      "src": "/products/meridian-laptop-backpack/ink-scale.webp",
+      "role": "scale",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "meridian-laptop-backpack-ink-lifestyle",
+      "src": "/products/meridian-laptop-backpack/ink-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "meridian-laptop-backpack-stone-front",
+      "src": "/products/meridian-laptop-backpack/stone-front.webp",
+      "role": "front",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "meridian-laptop-backpack-stone-angled",
+      "src": "/products/meridian-laptop-backpack/stone-angled.webp",
+      "role": "angled",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "meridian-laptop-backpack-stone-detail",
+      "src": "/products/meridian-laptop-backpack/stone-detail.webp",
+      "role": "detail",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "meridian-laptop-backpack-stone-scale",
+      "src": "/products/meridian-laptop-backpack/stone-scale.webp",
+      "role": "scale",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "meridian-laptop-backpack-stone-lifestyle",
+      "src": "/products/meridian-laptop-backpack/stone-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "meridian-laptop-backpack-slate-front",
+      "src": "/products/meridian-laptop-backpack/slate-front.webp",
+      "role": "front",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "meridian-laptop-backpack-slate-angled",
+      "src": "/products/meridian-laptop-backpack/slate-angled.webp",
+      "role": "angled",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "meridian-laptop-backpack-slate-detail",
+      "src": "/products/meridian-laptop-backpack/slate-detail.webp",
+      "role": "detail",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "meridian-laptop-backpack-slate-scale",
+      "src": "/products/meridian-laptop-backpack/slate-scale.webp",
+      "role": "scale",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "meridian-laptop-backpack-slate-lifestyle",
+      "src": "/products/meridian-laptop-backpack/slate-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    }
+  ],
+  "commuter-everyday-backpack": [
+    {
+      "id": "commuter-everyday-backpack-slate-front",
+      "src": "/products/commuter-everyday-backpack/slate-front.webp",
+      "role": "front",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "commuter-everyday-backpack-slate-angled",
+      "src": "/products/commuter-everyday-backpack/slate-angled.webp",
+      "role": "angled",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "commuter-everyday-backpack-slate-detail",
+      "src": "/products/commuter-everyday-backpack/slate-detail.webp",
+      "role": "detail",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "commuter-everyday-backpack-slate-scale",
+      "src": "/products/commuter-everyday-backpack/slate-scale.webp",
+      "role": "scale",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "commuter-everyday-backpack-slate-lifestyle",
+      "src": "/products/commuter-everyday-backpack/slate-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "commuter-everyday-backpack-sage-front",
+      "src": "/products/commuter-everyday-backpack/sage-front.webp",
+      "role": "front",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "commuter-everyday-backpack-sage-angled",
+      "src": "/products/commuter-everyday-backpack/sage-angled.webp",
+      "role": "angled",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "commuter-everyday-backpack-sage-detail",
+      "src": "/products/commuter-everyday-backpack/sage-detail.webp",
+      "role": "detail",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "commuter-everyday-backpack-sage-scale",
+      "src": "/products/commuter-everyday-backpack/sage-scale.webp",
+      "role": "scale",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "commuter-everyday-backpack-sage-lifestyle",
+      "src": "/products/commuter-everyday-backpack/sage-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    }
+  ],
+  "folio-laptop-bag": [
+    {
+      "id": "folio-laptop-bag-ink-front",
+      "src": "/products/folio-laptop-bag/ink-front.webp",
+      "role": "front",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "folio-laptop-bag-ink-angled",
+      "src": "/products/folio-laptop-bag/ink-angled.webp",
+      "role": "angled",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "folio-laptop-bag-ink-detail",
+      "src": "/products/folio-laptop-bag/ink-detail.webp",
+      "role": "detail",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "folio-laptop-bag-ink-scale",
+      "src": "/products/folio-laptop-bag/ink-scale.webp",
+      "role": "scale",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "folio-laptop-bag-ink-lifestyle",
+      "src": "/products/folio-laptop-bag/ink-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "folio-laptop-bag-stone-front",
+      "src": "/products/folio-laptop-bag/stone-front.webp",
+      "role": "front",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "folio-laptop-bag-stone-angled",
+      "src": "/products/folio-laptop-bag/stone-angled.webp",
+      "role": "angled",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "folio-laptop-bag-stone-detail",
+      "src": "/products/folio-laptop-bag/stone-detail.webp",
+      "role": "detail",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "folio-laptop-bag-stone-scale",
+      "src": "/products/folio-laptop-bag/stone-scale.webp",
+      "role": "scale",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "folio-laptop-bag-stone-lifestyle",
+      "src": "/products/folio-laptop-bag/stone-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    }
+  ],
+  "brief-office-bag": [
+    {
+      "id": "brief-office-bag-espresso-front",
+      "src": "/products/brief-office-bag/espresso-front.webp",
+      "role": "front",
+      "colorName": "Espresso",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "brief-office-bag-espresso-angled",
+      "src": "/products/brief-office-bag/espresso-angled.webp",
+      "role": "angled",
+      "colorName": "Espresso",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "brief-office-bag-espresso-detail",
+      "src": "/products/brief-office-bag/espresso-detail.webp",
+      "role": "detail",
+      "colorName": "Espresso",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "brief-office-bag-espresso-scale",
+      "src": "/products/brief-office-bag/espresso-scale.webp",
+      "role": "scale",
+      "colorName": "Espresso",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "brief-office-bag-espresso-lifestyle",
+      "src": "/products/brief-office-bag/espresso-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Espresso",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "brief-office-bag-ink-front",
+      "src": "/products/brief-office-bag/ink-front.webp",
+      "role": "front",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "brief-office-bag-ink-angled",
+      "src": "/products/brief-office-bag/ink-angled.webp",
+      "role": "angled",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "brief-office-bag-ink-detail",
+      "src": "/products/brief-office-bag/ink-detail.webp",
+      "role": "detail",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "brief-office-bag-ink-scale",
+      "src": "/products/brief-office-bag/ink-scale.webp",
+      "role": "scale",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "brief-office-bag-ink-lifestyle",
+      "src": "/products/brief-office-bag/ink-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    }
+  ],
+  "transit-travel-backpack": [
+    {
+      "id": "transit-travel-backpack-ink-front",
+      "src": "/products/transit-travel-backpack/ink-front.webp",
+      "role": "front",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "transit-travel-backpack-ink-angled",
+      "src": "/products/transit-travel-backpack/ink-angled.webp",
+      "role": "angled",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "transit-travel-backpack-ink-detail",
+      "src": "/products/transit-travel-backpack/ink-detail.webp",
+      "role": "detail",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "transit-travel-backpack-ink-scale",
+      "src": "/products/transit-travel-backpack/ink-scale.webp",
+      "role": "scale",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "transit-travel-backpack-ink-lifestyle",
+      "src": "/products/transit-travel-backpack/ink-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "transit-travel-backpack-sage-front",
+      "src": "/products/transit-travel-backpack/sage-front.webp",
+      "role": "front",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    },
+    {
+      "id": "transit-travel-backpack-sage-angled",
+      "src": "/products/transit-travel-backpack/sage-angled.webp",
+      "role": "angled",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    },
+    {
+      "id": "transit-travel-backpack-sage-detail",
+      "src": "/products/transit-travel-backpack/sage-detail.webp",
+      "role": "detail",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    },
+    {
+      "id": "transit-travel-backpack-sage-scale",
+      "src": "/products/transit-travel-backpack/sage-scale.webp",
+      "role": "scale",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    },
+    {
+      "id": "transit-travel-backpack-sage-lifestyle",
+      "src": "/products/transit-travel-backpack/sage-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    }
+  ],
+  "haul-duffle-40": [
+    {
+      "id": "haul-duffle-40-ink-front",
+      "src": "/products/haul-duffle-40/ink-front.webp",
+      "role": "front",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "haul-duffle-40-ink-angled",
+      "src": "/products/haul-duffle-40/ink-angled.webp",
+      "role": "angled",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "haul-duffle-40-ink-detail",
+      "src": "/products/haul-duffle-40/ink-detail.webp",
+      "role": "detail",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "haul-duffle-40-ink-scale",
+      "src": "/products/haul-duffle-40/ink-scale.webp",
+      "role": "scale",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "haul-duffle-40-ink-lifestyle",
+      "src": "/products/haul-duffle-40/ink-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "haul-duffle-40-stone-front",
+      "src": "/products/haul-duffle-40/stone-front.webp",
+      "role": "front",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "haul-duffle-40-stone-angled",
+      "src": "/products/haul-duffle-40/stone-angled.webp",
+      "role": "angled",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "haul-duffle-40-stone-detail",
+      "src": "/products/haul-duffle-40/stone-detail.webp",
+      "role": "detail",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "haul-duffle-40-stone-scale",
+      "src": "/products/haul-duffle-40/stone-scale.webp",
+      "role": "scale",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "haul-duffle-40-stone-lifestyle",
+      "src": "/products/haul-duffle-40/stone-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    }
+  ],
+  "shift-sling": [
+    {
+      "id": "shift-sling-ink-front",
+      "src": "/products/shift-sling/ink-front.webp",
+      "role": "front",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "shift-sling-ink-angled",
+      "src": "/products/shift-sling/ink-angled.webp",
+      "role": "angled",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "shift-sling-ink-detail",
+      "src": "/products/shift-sling/ink-detail.webp",
+      "role": "detail",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "shift-sling-ink-scale",
+      "src": "/products/shift-sling/ink-scale.webp",
+      "role": "scale",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "shift-sling-ink-lifestyle",
+      "src": "/products/shift-sling/ink-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "shift-sling-slate-front",
+      "src": "/products/shift-sling/slate-front.webp",
+      "role": "front",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "shift-sling-slate-angled",
+      "src": "/products/shift-sling/slate-angled.webp",
+      "role": "angled",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "shift-sling-slate-detail",
+      "src": "/products/shift-sling/slate-detail.webp",
+      "role": "detail",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "shift-sling-slate-scale",
+      "src": "/products/shift-sling/slate-scale.webp",
+      "role": "scale",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "shift-sling-slate-lifestyle",
+      "src": "/products/shift-sling/slate-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    }
+  ],
+  "market-tote": [
+    {
+      "id": "market-tote-stone-front",
+      "src": "/products/market-tote/stone-front.webp",
+      "role": "front",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "market-tote-stone-angled",
+      "src": "/products/market-tote/stone-angled.webp",
+      "role": "angled",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "market-tote-stone-detail",
+      "src": "/products/market-tote/stone-detail.webp",
+      "role": "detail",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "market-tote-stone-scale",
+      "src": "/products/market-tote/stone-scale.webp",
+      "role": "scale",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "market-tote-stone-lifestyle",
+      "src": "/products/market-tote/stone-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "market-tote-ink-front",
+      "src": "/products/market-tote/ink-front.webp",
+      "role": "front",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "market-tote-ink-angled",
+      "src": "/products/market-tote/ink-angled.webp",
+      "role": "angled",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "market-tote-ink-detail",
+      "src": "/products/market-tote/ink-detail.webp",
+      "role": "detail",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "market-tote-ink-scale",
+      "src": "/products/market-tote/ink-scale.webp",
+      "role": "scale",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "market-tote-ink-lifestyle",
+      "src": "/products/market-tote/ink-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    }
+  ],
+  "level-insulated-bottle": [
+    {
+      "id": "level-insulated-bottle-slate-front",
+      "src": "/products/level-insulated-bottle/slate-front.webp",
+      "role": "front",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "level-insulated-bottle-slate-angled",
+      "src": "/products/level-insulated-bottle/slate-angled.webp",
+      "role": "angled",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "level-insulated-bottle-slate-detail",
+      "src": "/products/level-insulated-bottle/slate-detail.webp",
+      "role": "detail",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "level-insulated-bottle-slate-lifestyle",
+      "src": "/products/level-insulated-bottle/slate-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "level-insulated-bottle-sage-front",
+      "src": "/products/level-insulated-bottle/sage-front.webp",
+      "role": "front",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "level-insulated-bottle-sage-angled",
+      "src": "/products/level-insulated-bottle/sage-angled.webp",
+      "role": "angled",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "level-insulated-bottle-sage-detail",
+      "src": "/products/level-insulated-bottle/sage-detail.webp",
+      "role": "detail",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "level-insulated-bottle-sage-lifestyle",
+      "src": "/products/level-insulated-bottle/sage-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    }
+  ],
+  "desk-to-door-set": [
+    {
+      "id": "desk-to-door-set-ink-front",
+      "src": "/products/desk-to-door-set/ink-front.webp",
+      "role": "front",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "desk-to-door-set-ink-angled",
+      "src": "/products/desk-to-door-set/ink-angled.webp",
+      "role": "angled",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "desk-to-door-set-ink-lifestyle",
+      "src": "/products/desk-to-door-set/ink-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    }
+  ],
+  "set-square-geometry-box": [
+    {
+      "id": "set-square-geometry-box-ink-front",
+      "src": "/products/set-square-geometry-box/ink-front.webp",
+      "role": "front",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "set-square-geometry-box-ink-angled",
+      "src": "/products/set-square-geometry-box/ink-angled.webp",
+      "role": "angled",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "set-square-geometry-box-ink-detail",
+      "src": "/products/set-square-geometry-box/ink-detail.webp",
+      "role": "detail",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "set-square-geometry-box-ink-lifestyle",
+      "src": "/products/set-square-geometry-box/ink-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "set-square-geometry-box-sky-front",
+      "src": "/products/set-square-geometry-box/sky-front.webp",
+      "role": "front",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "set-square-geometry-box-sky-angled",
+      "src": "/products/set-square-geometry-box/sky-angled.webp",
+      "role": "angled",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "set-square-geometry-box-sky-detail",
+      "src": "/products/set-square-geometry-box/sky-detail.webp",
+      "role": "detail",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "set-square-geometry-box-sky-lifestyle",
+      "src": "/products/set-square-geometry-box/sky-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "set-square-geometry-box-coral-front",
+      "src": "/products/set-square-geometry-box/coral-front.webp",
+      "role": "front",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "set-square-geometry-box-coral-angled",
+      "src": "/products/set-square-geometry-box/coral-angled.webp",
+      "role": "angled",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "set-square-geometry-box-coral-detail",
+      "src": "/products/set-square-geometry-box/coral-detail.webp",
+      "role": "detail",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "set-square-geometry-box-coral-lifestyle",
+      "src": "/products/set-square-geometry-box/coral-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    }
+  ],
+  "fold-bifold-wallet": [
+    {
+      "id": "fold-bifold-wallet-espresso-front",
+      "src": "/products/fold-bifold-wallet/espresso-front.webp",
+      "role": "front",
+      "colorName": "Espresso",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "fold-bifold-wallet-espresso-angled",
+      "src": "/products/fold-bifold-wallet/espresso-angled.webp",
+      "role": "angled",
+      "colorName": "Espresso",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "fold-bifold-wallet-espresso-detail",
+      "src": "/products/fold-bifold-wallet/espresso-detail.webp",
+      "role": "detail",
+      "colorName": "Espresso",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "fold-bifold-wallet-espresso-lifestyle",
+      "src": "/products/fold-bifold-wallet/espresso-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Espresso",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "fold-bifold-wallet-ink-front",
+      "src": "/products/fold-bifold-wallet/ink-front.webp",
+      "role": "front",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "fold-bifold-wallet-ink-angled",
+      "src": "/products/fold-bifold-wallet/ink-angled.webp",
+      "role": "angled",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "fold-bifold-wallet-ink-detail",
+      "src": "/products/fold-bifold-wallet/ink-detail.webp",
+      "role": "detail",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "fold-bifold-wallet-ink-lifestyle",
+      "src": "/products/fold-bifold-wallet/ink-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "fold-bifold-wallet-tan-front",
+      "src": "/products/fold-bifold-wallet/tan-front.webp",
+      "role": "front",
+      "colorName": "Tan",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    },
+    {
+      "id": "fold-bifold-wallet-tan-angled",
+      "src": "/products/fold-bifold-wallet/tan-angled.webp",
+      "role": "angled",
+      "colorName": "Tan",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    },
+    {
+      "id": "fold-bifold-wallet-tan-detail",
+      "src": "/products/fold-bifold-wallet/tan-detail.webp",
+      "role": "detail",
+      "colorName": "Tan",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    },
+    {
+      "id": "fold-bifold-wallet-tan-lifestyle",
+      "src": "/products/fold-bifold-wallet/tan-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Tan",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    }
+  ],
+  "pocket-card-holder": [
+    {
+      "id": "pocket-card-holder-ink-front",
+      "src": "/products/pocket-card-holder/ink-front.webp",
+      "role": "front",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "pocket-card-holder-ink-angled",
+      "src": "/products/pocket-card-holder/ink-angled.webp",
+      "role": "angled",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "pocket-card-holder-ink-detail",
+      "src": "/products/pocket-card-holder/ink-detail.webp",
+      "role": "detail",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "pocket-card-holder-ink-lifestyle",
+      "src": "/products/pocket-card-holder/ink-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "pocket-card-holder-tan-front",
+      "src": "/products/pocket-card-holder/tan-front.webp",
+      "role": "front",
+      "colorName": "Tan",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "pocket-card-holder-tan-angled",
+      "src": "/products/pocket-card-holder/tan-angled.webp",
+      "role": "angled",
+      "colorName": "Tan",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "pocket-card-holder-tan-detail",
+      "src": "/products/pocket-card-holder/tan-detail.webp",
+      "role": "detail",
+      "colorName": "Tan",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "pocket-card-holder-tan-lifestyle",
+      "src": "/products/pocket-card-holder/tan-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Tan",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    }
+  ],
+  "carry-all-handbag": [
+    {
+      "id": "carry-all-handbag-tan-front",
+      "src": "/products/carry-all-handbag/tan-front.webp",
+      "role": "front",
+      "colorName": "Tan",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "carry-all-handbag-tan-angled",
+      "src": "/products/carry-all-handbag/tan-angled.webp",
+      "role": "angled",
+      "colorName": "Tan",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "carry-all-handbag-tan-detail",
+      "src": "/products/carry-all-handbag/tan-detail.webp",
+      "role": "detail",
+      "colorName": "Tan",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "carry-all-handbag-tan-scale",
+      "src": "/products/carry-all-handbag/tan-scale.webp",
+      "role": "scale",
+      "colorName": "Tan",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "carry-all-handbag-tan-lifestyle",
+      "src": "/products/carry-all-handbag/tan-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Tan",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "carry-all-handbag-ink-front",
+      "src": "/products/carry-all-handbag/ink-front.webp",
+      "role": "front",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "carry-all-handbag-ink-angled",
+      "src": "/products/carry-all-handbag/ink-angled.webp",
+      "role": "angled",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "carry-all-handbag-ink-detail",
+      "src": "/products/carry-all-handbag/ink-detail.webp",
+      "role": "detail",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "carry-all-handbag-ink-scale",
+      "src": "/products/carry-all-handbag/ink-scale.webp",
+      "role": "scale",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "carry-all-handbag-ink-lifestyle",
+      "src": "/products/carry-all-handbag/ink-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "carry-all-handbag-sage-front",
+      "src": "/products/carry-all-handbag/sage-front.webp",
+      "role": "front",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "carry-all-handbag-sage-angled",
+      "src": "/products/carry-all-handbag/sage-angled.webp",
+      "role": "angled",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "carry-all-handbag-sage-detail",
+      "src": "/products/carry-all-handbag/sage-detail.webp",
+      "role": "detail",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "carry-all-handbag-sage-scale",
+      "src": "/products/carry-all-handbag/sage-scale.webp",
+      "role": "scale",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "carry-all-handbag-sage-lifestyle",
+      "src": "/products/carry-all-handbag/sage-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    }
+  ],
+  "daybreak-shoulder-bag": [
+    {
+      "id": "daybreak-shoulder-bag-stone-front",
+      "src": "/products/daybreak-shoulder-bag/stone-front.webp",
+      "role": "front",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "daybreak-shoulder-bag-stone-angled",
+      "src": "/products/daybreak-shoulder-bag/stone-angled.webp",
+      "role": "angled",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "daybreak-shoulder-bag-stone-detail",
+      "src": "/products/daybreak-shoulder-bag/stone-detail.webp",
+      "role": "detail",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "daybreak-shoulder-bag-stone-scale",
+      "src": "/products/daybreak-shoulder-bag/stone-scale.webp",
+      "role": "scale",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "daybreak-shoulder-bag-stone-lifestyle",
+      "src": "/products/daybreak-shoulder-bag/stone-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "daybreak-shoulder-bag-espresso-front",
+      "src": "/products/daybreak-shoulder-bag/espresso-front.webp",
+      "role": "front",
+      "colorName": "Espresso",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "daybreak-shoulder-bag-espresso-angled",
+      "src": "/products/daybreak-shoulder-bag/espresso-angled.webp",
+      "role": "angled",
+      "colorName": "Espresso",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "daybreak-shoulder-bag-espresso-detail",
+      "src": "/products/daybreak-shoulder-bag/espresso-detail.webp",
+      "role": "detail",
+      "colorName": "Espresso",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "daybreak-shoulder-bag-espresso-scale",
+      "src": "/products/daybreak-shoulder-bag/espresso-scale.webp",
+      "role": "scale",
+      "colorName": "Espresso",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "daybreak-shoulder-bag-espresso-lifestyle",
+      "src": "/products/daybreak-shoulder-bag/espresso-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Espresso",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    }
+  ],
+  "first-marks-pencil-pouch": [
+    {
+      "id": "first-marks-pencil-pouch-coral-front",
+      "src": "/products/first-marks-pencil-pouch/coral-front.webp",
+      "role": "front",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "first-marks-pencil-pouch-coral-angled",
+      "src": "/products/first-marks-pencil-pouch/coral-angled.webp",
+      "role": "angled",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "first-marks-pencil-pouch-coral-detail",
+      "src": "/products/first-marks-pencil-pouch/coral-detail.webp",
+      "role": "detail",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "first-marks-pencil-pouch-coral-lifestyle",
+      "src": "/products/first-marks-pencil-pouch/coral-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "first-marks-pencil-pouch-sky-front",
+      "src": "/products/first-marks-pencil-pouch/sky-front.webp",
+      "role": "front",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "first-marks-pencil-pouch-sky-angled",
+      "src": "/products/first-marks-pencil-pouch/sky-angled.webp",
+      "role": "angled",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "first-marks-pencil-pouch-sky-detail",
+      "src": "/products/first-marks-pencil-pouch/sky-detail.webp",
+      "role": "detail",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "first-marks-pencil-pouch-sky-lifestyle",
+      "src": "/products/first-marks-pencil-pouch/sky-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    }
+  ],
+  "bright-spark-art-folder": [
+    {
+      "id": "bright-spark-art-folder-sky-front",
+      "src": "/products/bright-spark-art-folder/sky-front.webp",
+      "role": "front",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "bright-spark-art-folder-sky-angled",
+      "src": "/products/bright-spark-art-folder/sky-angled.webp",
+      "role": "angled",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "bright-spark-art-folder-sky-detail",
+      "src": "/products/bright-spark-art-folder/sky-detail.webp",
+      "role": "detail",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "bright-spark-art-folder-sky-lifestyle",
+      "src": "/products/bright-spark-art-folder/sky-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "bright-spark-art-folder-mango-front",
+      "src": "/products/bright-spark-art-folder/mango-front.webp",
+      "role": "front",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "bright-spark-art-folder-mango-angled",
+      "src": "/products/bright-spark-art-folder/mango-angled.webp",
+      "role": "angled",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "bright-spark-art-folder-mango-detail",
+      "src": "/products/bright-spark-art-folder/mango-detail.webp",
+      "role": "detail",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "bright-spark-art-folder-mango-lifestyle",
+      "src": "/products/bright-spark-art-folder/mango-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    }
+  ],
+  "campus-college-backpack": [
+    {
+      "id": "campus-college-backpack-ink-front",
+      "src": "/products/campus-college-backpack/ink-front.webp",
+      "role": "front",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "campus-college-backpack-ink-angled",
+      "src": "/products/campus-college-backpack/ink-angled.webp",
+      "role": "angled",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "campus-college-backpack-ink-detail",
+      "src": "/products/campus-college-backpack/ink-detail.webp",
+      "role": "detail",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "campus-college-backpack-ink-scale",
+      "src": "/products/campus-college-backpack/ink-scale.webp",
+      "role": "scale",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "campus-college-backpack-ink-lifestyle",
+      "src": "/products/campus-college-backpack/ink-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "campus-college-backpack-sage-front",
+      "src": "/products/campus-college-backpack/sage-front.webp",
+      "role": "front",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    },
+    {
+      "id": "campus-college-backpack-sage-angled",
+      "src": "/products/campus-college-backpack/sage-angled.webp",
+      "role": "angled",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    },
+    {
+      "id": "campus-college-backpack-sage-detail",
+      "src": "/products/campus-college-backpack/sage-detail.webp",
+      "role": "detail",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    },
+    {
+      "id": "campus-college-backpack-sage-scale",
+      "src": "/products/campus-college-backpack/sage-scale.webp",
+      "role": "scale",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    },
+    {
+      "id": "campus-college-backpack-sage-lifestyle",
+      "src": "/products/campus-college-backpack/sage-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    },
+    {
+      "id": "campus-college-backpack-stone-front",
+      "src": "/products/campus-college-backpack/stone-front.webp",
+      "role": "front",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "campus-college-backpack-stone-angled",
+      "src": "/products/campus-college-backpack/stone-angled.webp",
+      "role": "angled",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "campus-college-backpack-stone-detail",
+      "src": "/products/campus-college-backpack/stone-detail.webp",
+      "role": "detail",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "campus-college-backpack-stone-scale",
+      "src": "/products/campus-college-backpack/stone-scale.webp",
+      "role": "scale",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "campus-college-backpack-stone-lifestyle",
+      "src": "/products/campus-college-backpack/stone-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    }
+  ],
+  "court-gym-duffle": [
+    {
+      "id": "court-gym-duffle-ink-front",
+      "src": "/products/court-gym-duffle/ink-front.webp",
+      "role": "front",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "court-gym-duffle-ink-angled",
+      "src": "/products/court-gym-duffle/ink-angled.webp",
+      "role": "angled",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "court-gym-duffle-ink-detail",
+      "src": "/products/court-gym-duffle/ink-detail.webp",
+      "role": "detail",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "court-gym-duffle-ink-scale",
+      "src": "/products/court-gym-duffle/ink-scale.webp",
+      "role": "scale",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "court-gym-duffle-ink-lifestyle",
+      "src": "/products/court-gym-duffle/ink-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "court-gym-duffle-coral-front",
+      "src": "/products/court-gym-duffle/coral-front.webp",
+      "role": "front",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "court-gym-duffle-coral-angled",
+      "src": "/products/court-gym-duffle/coral-angled.webp",
+      "role": "angled",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "court-gym-duffle-coral-detail",
+      "src": "/products/court-gym-duffle/coral-detail.webp",
+      "role": "detail",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "court-gym-duffle-coral-scale",
+      "src": "/products/court-gym-duffle/coral-scale.webp",
+      "role": "scale",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "court-gym-duffle-coral-lifestyle",
+      "src": "/products/court-gym-duffle/coral-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    }
+  ],
+  "slate-laptop-sleeve": [
+    {
+      "id": "slate-laptop-sleeve-slate-front",
+      "src": "/products/slate-laptop-sleeve/slate-front.webp",
+      "role": "front",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "slate-laptop-sleeve-slate-angled",
+      "src": "/products/slate-laptop-sleeve/slate-angled.webp",
+      "role": "angled",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "slate-laptop-sleeve-slate-detail",
+      "src": "/products/slate-laptop-sleeve/slate-detail.webp",
+      "role": "detail",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "slate-laptop-sleeve-slate-lifestyle",
+      "src": "/products/slate-laptop-sleeve/slate-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "slate-laptop-sleeve-stone-front",
+      "src": "/products/slate-laptop-sleeve/stone-front.webp",
+      "role": "front",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    },
+    {
+      "id": "slate-laptop-sleeve-stone-angled",
+      "src": "/products/slate-laptop-sleeve/stone-angled.webp",
+      "role": "angled",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    },
+    {
+      "id": "slate-laptop-sleeve-stone-detail",
+      "src": "/products/slate-laptop-sleeve/stone-detail.webp",
+      "role": "detail",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    },
+    {
+      "id": "slate-laptop-sleeve-stone-lifestyle",
+      "src": "/products/slate-laptop-sleeve/stone-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    }
+  ],
+  "switch-tech-pouch": [
+    {
+      "id": "switch-tech-pouch-ink-front",
+      "src": "/products/switch-tech-pouch/ink-front.webp",
+      "role": "front",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "switch-tech-pouch-ink-angled",
+      "src": "/products/switch-tech-pouch/ink-angled.webp",
+      "role": "angled",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "switch-tech-pouch-ink-detail",
+      "src": "/products/switch-tech-pouch/ink-detail.webp",
+      "role": "detail",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "switch-tech-pouch-ink-lifestyle",
+      "src": "/products/switch-tech-pouch/ink-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "switch-tech-pouch-sage-front",
+      "src": "/products/switch-tech-pouch/sage-front.webp",
+      "role": "front",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    },
+    {
+      "id": "switch-tech-pouch-sage-angled",
+      "src": "/products/switch-tech-pouch/sage-angled.webp",
+      "role": "angled",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    },
+    {
+      "id": "switch-tech-pouch-sage-detail",
+      "src": "/products/switch-tech-pouch/sage-detail.webp",
+      "role": "detail",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    },
+    {
+      "id": "switch-tech-pouch-sage-lifestyle",
+      "src": "/products/switch-tech-pouch/sage-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    }
+  ],
+  "steady-travel-tumbler": [
+    {
+      "id": "steady-travel-tumbler-slate-front",
+      "src": "/products/steady-travel-tumbler/slate-front.webp",
+      "role": "front",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "steady-travel-tumbler-slate-angled",
+      "src": "/products/steady-travel-tumbler/slate-angled.webp",
+      "role": "angled",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "steady-travel-tumbler-slate-detail",
+      "src": "/products/steady-travel-tumbler/slate-detail.webp",
+      "role": "detail",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "steady-travel-tumbler-slate-lifestyle",
+      "src": "/products/steady-travel-tumbler/slate-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Slate",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "steady-travel-tumbler-espresso-front",
+      "src": "/products/steady-travel-tumbler/espresso-front.webp",
+      "role": "front",
+      "colorName": "Espresso",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "steady-travel-tumbler-espresso-angled",
+      "src": "/products/steady-travel-tumbler/espresso-angled.webp",
+      "role": "angled",
+      "colorName": "Espresso",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "steady-travel-tumbler-espresso-detail",
+      "src": "/products/steady-travel-tumbler/espresso-detail.webp",
+      "role": "detail",
+      "colorName": "Espresso",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "steady-travel-tumbler-espresso-lifestyle",
+      "src": "/products/steady-travel-tumbler/espresso-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Espresso",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "steady-travel-tumbler-sage-front",
+      "src": "/products/steady-travel-tumbler/sage-front.webp",
+      "role": "front",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "steady-travel-tumbler-sage-angled",
+      "src": "/products/steady-travel-tumbler/sage-angled.webp",
+      "role": "angled",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "steady-travel-tumbler-sage-detail",
+      "src": "/products/steady-travel-tumbler/sage-detail.webp",
+      "role": "detail",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "steady-travel-tumbler-sage-lifestyle",
+      "src": "/products/steady-travel-tumbler/sage-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    }
+  ],
+  "pip-toddler-tumbler": [
+    {
+      "id": "pip-toddler-tumbler-coral-front",
+      "src": "/products/pip-toddler-tumbler/coral-front.webp",
+      "role": "front",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "pip-toddler-tumbler-coral-angled",
+      "src": "/products/pip-toddler-tumbler/coral-angled.webp",
+      "role": "angled",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "pip-toddler-tumbler-coral-detail",
+      "src": "/products/pip-toddler-tumbler/coral-detail.webp",
+      "role": "detail",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "pip-toddler-tumbler-coral-lifestyle",
+      "src": "/products/pip-toddler-tumbler/coral-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "pip-toddler-tumbler-sky-front",
+      "src": "/products/pip-toddler-tumbler/sky-front.webp",
+      "role": "front",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "pip-toddler-tumbler-sky-angled",
+      "src": "/products/pip-toddler-tumbler/sky-angled.webp",
+      "role": "angled",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "pip-toddler-tumbler-sky-detail",
+      "src": "/products/pip-toddler-tumbler/sky-detail.webp",
+      "role": "detail",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "pip-toddler-tumbler-sky-lifestyle",
+      "src": "/products/pip-toddler-tumbler/sky-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    }
+  ],
+  "round-coin-pouch": [
+    {
+      "id": "round-coin-pouch-tan-front",
+      "src": "/products/round-coin-pouch/tan-front.webp",
+      "role": "front",
+      "colorName": "Tan",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    },
+    {
+      "id": "round-coin-pouch-tan-angled",
+      "src": "/products/round-coin-pouch/tan-angled.webp",
+      "role": "angled",
+      "colorName": "Tan",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    },
+    {
+      "id": "round-coin-pouch-tan-detail",
+      "src": "/products/round-coin-pouch/tan-detail.webp",
+      "role": "detail",
+      "colorName": "Tan",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    },
+    {
+      "id": "round-coin-pouch-tan-lifestyle",
+      "src": "/products/round-coin-pouch/tan-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Tan",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#414E5C"
+    },
+    {
+      "id": "round-coin-pouch-ink-front",
+      "src": "/products/round-coin-pouch/ink-front.webp",
+      "role": "front",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "round-coin-pouch-ink-angled",
+      "src": "/products/round-coin-pouch/ink-angled.webp",
+      "role": "angled",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "round-coin-pouch-ink-detail",
+      "src": "/products/round-coin-pouch/ink-detail.webp",
+      "role": "detail",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "round-coin-pouch-ink-lifestyle",
+      "src": "/products/round-coin-pouch/ink-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    }
+  ],
+  "passage-passport-holder": [
+    {
+      "id": "passage-passport-holder-espresso-front",
+      "src": "/products/passage-passport-holder/espresso-front.webp",
+      "role": "front",
+      "colorName": "Espresso",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "passage-passport-holder-espresso-angled",
+      "src": "/products/passage-passport-holder/espresso-angled.webp",
+      "role": "angled",
+      "colorName": "Espresso",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "passage-passport-holder-espresso-detail",
+      "src": "/products/passage-passport-holder/espresso-detail.webp",
+      "role": "detail",
+      "colorName": "Espresso",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "passage-passport-holder-espresso-lifestyle",
+      "src": "/products/passage-passport-holder/espresso-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Espresso",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8B98A2"
+    },
+    {
+      "id": "passage-passport-holder-ink-front",
+      "src": "/products/passage-passport-holder/ink-front.webp",
+      "role": "front",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "passage-passport-holder-ink-angled",
+      "src": "/products/passage-passport-holder/ink-angled.webp",
+      "role": "angled",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "passage-passport-holder-ink-detail",
+      "src": "/products/passage-passport-holder/ink-detail.webp",
+      "role": "detail",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    },
+    {
+      "id": "passage-passport-holder-ink-lifestyle",
+      "src": "/products/passage-passport-holder/ink-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#8FA38C"
+    }
+  ],
+  "everyday-changing-bag": [
+    {
+      "id": "everyday-changing-bag-stone-front",
+      "src": "/products/everyday-changing-bag/stone-front.webp",
+      "role": "front",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "everyday-changing-bag-stone-angled",
+      "src": "/products/everyday-changing-bag/stone-angled.webp",
+      "role": "angled",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "everyday-changing-bag-stone-detail",
+      "src": "/products/everyday-changing-bag/stone-detail.webp",
+      "role": "detail",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "everyday-changing-bag-stone-scale",
+      "src": "/products/everyday-changing-bag/stone-scale.webp",
+      "role": "scale",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "everyday-changing-bag-stone-lifestyle",
+      "src": "/products/everyday-changing-bag/stone-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Stone",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "everyday-changing-bag-ink-front",
+      "src": "/products/everyday-changing-bag/ink-front.webp",
+      "role": "front",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "everyday-changing-bag-ink-angled",
+      "src": "/products/everyday-changing-bag/ink-angled.webp",
+      "role": "angled",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "everyday-changing-bag-ink-detail",
+      "src": "/products/everyday-changing-bag/ink-detail.webp",
+      "role": "detail",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "everyday-changing-bag-ink-scale",
+      "src": "/products/everyday-changing-bag/ink-scale.webp",
+      "role": "scale",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "everyday-changing-bag-ink-lifestyle",
+      "src": "/products/everyday-changing-bag/ink-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    }
+  ],
+  "loop-crossbody": [
+    {
+      "id": "loop-crossbody-tan-front",
+      "src": "/products/loop-crossbody/tan-front.webp",
+      "role": "front",
+      "colorName": "Tan",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "loop-crossbody-tan-angled",
+      "src": "/products/loop-crossbody/tan-angled.webp",
+      "role": "angled",
+      "colorName": "Tan",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "loop-crossbody-tan-detail",
+      "src": "/products/loop-crossbody/tan-detail.webp",
+      "role": "detail",
+      "colorName": "Tan",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "loop-crossbody-tan-scale",
+      "src": "/products/loop-crossbody/tan-scale.webp",
+      "role": "scale",
+      "colorName": "Tan",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "loop-crossbody-tan-lifestyle",
+      "src": "/products/loop-crossbody/tan-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Tan",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "loop-crossbody-ink-front",
+      "src": "/products/loop-crossbody/ink-front.webp",
+      "role": "front",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "loop-crossbody-ink-angled",
+      "src": "/products/loop-crossbody/ink-angled.webp",
+      "role": "angled",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "loop-crossbody-ink-detail",
+      "src": "/products/loop-crossbody/ink-detail.webp",
+      "role": "detail",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "loop-crossbody-ink-scale",
+      "src": "/products/loop-crossbody/ink-scale.webp",
+      "role": "scale",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "loop-crossbody-ink-lifestyle",
+      "src": "/products/loop-crossbody/ink-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    }
+  ],
+  "bento-lunch-box": [
+    {
+      "id": "bento-lunch-box-mango-front",
+      "src": "/products/bento-lunch-box/mango-front.webp",
+      "role": "front",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "bento-lunch-box-mango-angled",
+      "src": "/products/bento-lunch-box/mango-angled.webp",
+      "role": "angled",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "bento-lunch-box-mango-detail",
+      "src": "/products/bento-lunch-box/mango-detail.webp",
+      "role": "detail",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "bento-lunch-box-mango-scale",
+      "src": "/products/bento-lunch-box/mango-scale.webp",
+      "role": "scale",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "bento-lunch-box-mango-lifestyle",
+      "src": "/products/bento-lunch-box/mango-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Mango",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "bento-lunch-box-sky-front",
+      "src": "/products/bento-lunch-box/sky-front.webp",
+      "role": "front",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "bento-lunch-box-sky-angled",
+      "src": "/products/bento-lunch-box/sky-angled.webp",
+      "role": "angled",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "bento-lunch-box-sky-detail",
+      "src": "/products/bento-lunch-box/sky-detail.webp",
+      "role": "detail",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "bento-lunch-box-sky-scale",
+      "src": "/products/bento-lunch-box/sky-scale.webp",
+      "role": "scale",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "bento-lunch-box-sky-lifestyle",
+      "src": "/products/bento-lunch-box/sky-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "bento-lunch-box-sage-front",
+      "src": "/products/bento-lunch-box/sage-front.webp",
+      "role": "front",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "bento-lunch-box-sage-angled",
+      "src": "/products/bento-lunch-box/sage-angled.webp",
+      "role": "angled",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "bento-lunch-box-sage-detail",
+      "src": "/products/bento-lunch-box/sage-detail.webp",
+      "role": "detail",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "bento-lunch-box-sage-scale",
+      "src": "/products/bento-lunch-box/sage-scale.webp",
+      "role": "scale",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    },
+    {
+      "id": "bento-lunch-box-sage-lifestyle",
+      "src": "/products/bento-lunch-box/sage-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Sage",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#C1774E"
+    }
+  ],
+  "peg-kit-drawstring-bag": [
+    {
+      "id": "peg-kit-drawstring-bag-ink-front",
+      "src": "/products/peg-kit-drawstring-bag/ink-front.webp",
+      "role": "front",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "peg-kit-drawstring-bag-ink-angled",
+      "src": "/products/peg-kit-drawstring-bag/ink-angled.webp",
+      "role": "angled",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "peg-kit-drawstring-bag-ink-detail",
+      "src": "/products/peg-kit-drawstring-bag/ink-detail.webp",
+      "role": "detail",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "peg-kit-drawstring-bag-ink-scale",
+      "src": "/products/peg-kit-drawstring-bag/ink-scale.webp",
+      "role": "scale",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "peg-kit-drawstring-bag-ink-lifestyle",
+      "src": "/products/peg-kit-drawstring-bag/ink-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Ink",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "peg-kit-drawstring-bag-coral-front",
+      "src": "/products/peg-kit-drawstring-bag/coral-front.webp",
+      "role": "front",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "peg-kit-drawstring-bag-coral-angled",
+      "src": "/products/peg-kit-drawstring-bag/coral-angled.webp",
+      "role": "angled",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "peg-kit-drawstring-bag-coral-detail",
+      "src": "/products/peg-kit-drawstring-bag/coral-detail.webp",
+      "role": "detail",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "peg-kit-drawstring-bag-coral-scale",
+      "src": "/products/peg-kit-drawstring-bag/coral-scale.webp",
+      "role": "scale",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "peg-kit-drawstring-bag-coral-lifestyle",
+      "src": "/products/peg-kit-drawstring-bag/coral-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Coral",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E0A04E"
+    },
+    {
+      "id": "peg-kit-drawstring-bag-sky-front",
+      "src": "/products/peg-kit-drawstring-bag/sky-front.webp",
+      "role": "front",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "peg-kit-drawstring-bag-sky-angled",
+      "src": "/products/peg-kit-drawstring-bag/sky-angled.webp",
+      "role": "angled",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "peg-kit-drawstring-bag-sky-detail",
+      "src": "/products/peg-kit-drawstring-bag/sky-detail.webp",
+      "role": "detail",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "peg-kit-drawstring-bag-sky-scale",
+      "src": "/products/peg-kit-drawstring-bag/sky-scale.webp",
+      "role": "scale",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    },
+    {
+      "id": "peg-kit-drawstring-bag-sky-lifestyle",
+      "src": "/products/peg-kit-drawstring-bag/sky-lifestyle.webp",
+      "role": "lifestyle",
+      "colorName": "Sky",
+      "width": 1400,
+      "height": 1750,
+      "tone": "#E7D0AC"
+    }
+  ]
+}

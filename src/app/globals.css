@@ -1,26 +1,707 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   LITTLE / BIG — "The Carry Index" design system
+   ------------------------------------------------------------
+   Ink-dominant editorial. Two worlds separated by colour
+   TEMPERATURE, not by hue-noise:
+     LITTLE -> warm  (mango / coral)
+     BIG    -> cool  (sky / sage)
+   Neutrals do the heavy lifting; colour punctuates.
+   ============================================================ */
 
 @theme inline {
+  /* --- brand ramp --- */
+  --color-ink: var(--ink);
+  --color-ink-800: var(--ink-800);
+  --color-ink-600: var(--ink-600);
+  --color-ink-400: var(--ink-400);
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunk: var(--paper-sunk);
+  --color-paper-cool: var(--paper-cool);
+  --color-sky: var(--sky);
+  --color-sky-deep: var(--sky-deep);
+  --color-sage: var(--sage);
+  --color-sage-deep: var(--sage-deep);
+  --color-mango: var(--mango);
+  --color-mango-deep: var(--mango-deep);
+  --color-coral: var(--coral);
+  --color-coral-deep: var(--coral-deep);
+
+  /* world-scoped accents (re-pointed by [data-world]) */
+  --color-world: var(--world);
+  --color-world-soft: var(--world-soft);
+  --color-world-ink: var(--world-ink);
+
+  /* --- shadcn bridge --- */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Crisp, not bubbly. Radius is a whisper, never the story. */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 10px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+
+  /* Fluid editorial type scale */
+  --text-eyebrow: 0.6875rem;
+  --text-micro: 0.75rem;
+  --text-meta: 0.8125rem;
+  --text-body: 1rem;
+  --text-lede: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3125rem);
+  --text-h3: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+  --text-h2: clamp(1.75rem, 1.25rem + 2.2vw, 3.25rem);
+  --text-h1: clamp(2.5rem, 1.4rem + 4.8vw, 5.5rem);
+  --text-display: clamp(3.5rem, 0.5rem + 12vw, 11rem);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* ---- raw brand palette ---- */
+  --ink: #12161c;
+  --ink-800: #1c222b;
+  --ink-600: #39424f;
+  --ink-400: #6b7686;
+  --paper: #edebe6;
+  --paper-raised: #f6f4f0;
+  --paper-sunk: #e2dfd8;
+  --paper-cool: #e6edf0;
+  --sky: #a9d2e4;
+  --sky-deep: #4d8ba7;
+  --sage: #9db39a;
+  --sage-deep: #5f7a5d;
+  --mango: #f0a03c;
+  --mango-deep: #c2761c;
+  --coral: #e4674f;
+  --coral-deep: #b8442e;
+
+  /* default world = BIG (cool). Overridden by [data-world="little"] */
+  --world: var(--sky-deep);
+  --world-soft: var(--sky);
+  --world-ink: #0f2934;
+
+  /* ---- shadcn semantic tokens ---- */
+  --background: var(--paper-raised);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: #f6f4f0;
+  --secondary: var(--paper-sunk);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper);
+  --muted-foreground: #5c6675;
+  --accent: var(--paper-cool);
+  --accent-foreground: var(--ink);
+  --destructive: #c0392b;
+  --success: #3f7d53;
+  --warning: #b8791a;
+  --border: #d8d4cc;
+  --input: #cec9c0;
+  --ring: var(--ink-600);
+  --chart-1: var(--sky-deep);
+  --chart-2: var(--mango);
+  --chart-3: var(--sage-deep);
+  --chart-4: var(--coral);
+  --chart-5: var(--ink-400);
+  --radius: 4px;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: #f6f4f0;
+  --sidebar-accent: var(--paper);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: #e3dfd8;
+  --sidebar-ring: var(--ink-400);
+}
+
+/* World temperature switch — one attribute repaints the accent system. */
+[data-world="little"] {
+  --world: var(--coral-deep);
+  --world-soft: var(--mango);
+  --world-ink: #3a1d12;
+}
+[data-world="big"] {
+  --world: var(--sky-deep);
+  --world-soft: var(--sky);
+  --world-ink: #0f2934;
+}
+
+/* ============================================================
+   AUDIENCE THEMES
+   ------------------------------------------------------------
+   One attribute on <html> repaints the entire storefront: accent,
+   surface temperature, corner radius and motion energy. The scale
+   runs young-and-warm to working-and-cool, and the corners get
+   crisper as it goes — a toddler's bag is round, a briefcase is not.
+
+   Values mirror src/lib/domain/audience.ts. That file is the source
+   of truth for TypeScript; this block is the source of truth for CSS.
+   Keep them in step.
+   ============================================================ */
+html[data-audience] {
+  transition:
+    background-color 700ms var(--ease-out-expo),
+    color 700ms var(--ease-out-expo);
+}
+
+html[data-audience="toddler"] {
+  --world: #d9642f;
+  --world-soft: #f2b25c;
+  --world-ink: #4a2109;
+  --paper: #fbf2e4;
+  --paper-raised: #fff9ef;
+  --paper-sunk: #f0e2cb;
+  --background: #fff9ef;
+  --radius: 14px;
+  --energy: 1;
+}
+html[data-audience="child"] {
+  --world: #c2761c;
+  --world-soft: #f0a03c;
+  --world-ink: #3a2409;
+  --paper: #f8f1e6;
+  --paper-raised: #fffbf4;
+  --paper-sunk: #ede0cd;
+  --background: #fffbf4;
+  --radius: 10px;
+  --energy: 0.85;
+}
+html[data-audience="teen"] {
+  --world: #b8442e;
+  --world-soft: #e4674f;
+  --world-ink: #3a140b;
+  --paper: #f5f1ec;
+  --paper-raised: #fdfaf6;
+  --paper-sunk: #e7dfd5;
+  --background: #fdfaf6;
+  --radius: 7px;
+  --energy: 0.7;
+}
+html[data-audience="young-adult"] {
+  --world: #5f7a5d;
+  --world-soft: #9db39a;
+  --world-ink: #1c2a1b;
+  --paper: #f2f3ef;
+  --paper-raised: #fbfcf9;
+  --paper-sunk: #e2e5dc;
+  --background: #fbfcf9;
+  --radius: 6px;
+  --energy: 0.6;
+}
+html[data-audience="adult"] {
+  --world: #4d8ba7;
+  --world-soft: #a9d2e4;
+  --world-ink: #0f2934;
+  --paper: #f1f3f4;
+  --paper-raised: #fbfcfc;
+  --paper-sunk: #e0e5e8;
+  --background: #fbfcfc;
+  --radius: 5px;
+  --energy: 0.5;
+}
+html[data-audience="mum"] {
+  --world: #a8563c;
+  --world-soft: #d8a184;
+  --world-ink: #3b1b10;
+  --paper: #f8f2ec;
+  --paper-raised: #fffbf7;
+  --paper-sunk: #ede0d5;
+  --background: #fffbf7;
+  --radius: 8px;
+  --energy: 0.65;
+}
+html[data-audience="dad"] {
+  --world: #3e4c59;
+  --world-soft: #8b98a3;
+  --world-ink: #131a21;
+  --paper: #f2f2f1;
+  --paper-raised: #fbfbfa;
+  --paper-sunk: #e2e3e2;
+  --background: #fbfbfa;
+  --radius: 4px;
+  --energy: 0.45;
+}
+
+/* A section that pins [data-world] still wins inside its own subtree: custom
+   properties resolve from the nearest declaring ancestor, so the section's own
+   declaration beats the theme on <html> regardless of selector specificity. */
+
+.dark {
+  --background: var(--ink);
+  --foreground: #f2efe9;
+  --card: var(--ink-800);
+  --card-foreground: #f2efe9;
+  --popover: var(--ink-800);
+  --popover-foreground: #f2efe9;
+  --primary: #f2efe9;
+  --primary-foreground: var(--ink);
+  --secondary: #262d38;
+  --secondary-foreground: #f2efe9;
+  --muted: #232a34;
+  --muted-foreground: #9aa4b2;
+  --accent: #232a34;
+  --accent-foreground: #f2efe9;
+  --destructive: #e0705f;
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: #7d8896;
+  --sidebar: var(--ink-800);
+  --sidebar-foreground: #f2efe9;
+  --sidebar-primary: #f2efe9;
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: #262d38;
+  --sidebar-accent-foreground: #f2efe9;
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: #7d8896;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--ink);
+    color: var(--paper-raised);
+  }
+  /* Visible, branded keyboard focus. Never removed. */
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  [data-world] :focus-visible {
+    outline-color: var(--world);
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+    font-optical-sizing: auto;
+    font-variation-settings: "wdth" 100;
+  }
+  /* Tabular figures everywhere numbers are compared: prices, specs, stock. */
+  .tnum,
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* ---------- Editorial type roles ---------- */
+  .t-display {
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    line-height: 0.82;
+    letter-spacing: -0.045em;
+    font-weight: 700;
+    font-variation-settings: "wdth" 100, "opsz" 96;
+  }
+  .t-h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-h1);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    font-variation-settings: "wdth" 100, "opsz" 48;
+  }
+  .t-h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    line-height: 0.95;
+    letter-spacing: -0.028em;
+    font-weight: 600;
+    font-variation-settings: "wdth" 100, "opsz" 32;
+  }
+  .t-h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    font-variation-settings: "wdth" 100, "opsz" 20;
+  }
+  .t-lede {
+    font-size: var(--text-lede);
+    line-height: 1.5;
+    letter-spacing: -0.011em;
+    color: var(--muted-foreground);
+  }
+  /* The index voice: every measured fact on this site speaks in mono. */
+  .t-index {
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+  .t-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .t-meta {
+    font-size: var(--text-meta);
+    line-height: 1.45;
+    color: var(--muted-foreground);
+  }
+
+  /* ---------- Layout ---------- */
+  .shell {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+    max-width: 90rem;
+  }
+  @media (min-width: 768px) {
+    .shell { padding-inline: 2.5rem; }
+  }
+  @media (min-width: 1280px) {
+    .shell { padding-inline: 3.5rem; }
+  }
+  .shell-tight {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+    max-width: 68rem;
+  }
+  @media (min-width: 768px) {
+    .shell-tight { padding-inline: 2.5rem; }
+  }
+
+  /* Hairlines that read as a measured index, not a newspaper rule. */
+  .rule {
+    border-top: 1px solid var(--border);
+  }
+  .rule-ink {
+    border-top: 1px solid color-mix(in srgb, var(--paper-raised) 18%, transparent);
+  }
+
+  /* ---------- Surfaces ---------- */
+  .surface-ink {
+    background: var(--ink);
+    color: #f2efe9;
+    --border: color-mix(in srgb, #f2efe9 14%, transparent);
+    --muted-foreground: #9aa4b2;
+  }
+  .surface-paper { background: var(--paper); }
+  .surface-cool { background: var(--paper-cool); }
+
+  /* Paper grain — 2 lines of texture, no image request. */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.055;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- Tactile button ---------- */
+  .btn-tactile {
+    position: relative;
+    isolation: isolate;
+    transition: transform 160ms var(--ease-out-expo), box-shadow 160ms var(--ease-out-expo);
+    will-change: transform;
+  }
+  .btn-tactile:active {
+    transform: translateY(1px) scale(0.985);
+  }
+
+  /* Nav underline that travels rather than blinks. */
+  .nav-link {
+    position: relative;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 340ms var(--ease-out-expo);
+  }
+  .nav-link:hover::after,
+  .nav-link[data-active="true"]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Masked reveal used for editorial imagery + headlines. */
+  .mask-up {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  /* Loading skeletons: a slow sheen, not a pulsing block. */
+  .lb-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .lb-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, #ffffff 55%, transparent),
+      transparent
+    );
+    animation: lb-sheen 1.6s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lb-shimmer::after { animation: none; }
+  }
+
+  /* Long-form reading: one measure, generous leading, quiet rules. */
+  .lb-prose > * + * { margin-top: 1.15em; }
+  .lb-prose h2 {
+    font-size: var(--text-h3);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-top: 2.4em;
+    margin-bottom: 0.7em;
+  }
+  .lb-prose h2:first-child { margin-top: 0; }
+  .lb-prose h3 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    margin-top: 1.8em;
+    margin-bottom: 0.5em;
+  }
+  .lb-prose p,
+  .lb-prose li {
+    font-size: 1.0625rem;
+    line-height: 1.68;
+    color: color-mix(in srgb, var(--foreground) 82%, transparent);
+  }
+  .lb-prose ul,
+  .lb-prose ol { padding-left: 1.25rem; }
+  .lb-prose ul { list-style: none; padding-left: 0; }
+  .lb-prose ul > li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-top: 0.6em;
+  }
+  .lb-prose ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 0.6rem;
+    height: 1px;
+    background: var(--muted-foreground);
+    opacity: 0.6;
+  }
+  .lb-prose ol { list-style: decimal; }
+  .lb-prose ol > li { margin-top: 0.6em; padding-left: 0.35rem; }
+  .lb-prose ol > li::marker {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    color: var(--muted-foreground);
+  }
+  .lb-prose a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+  .lb-prose a:hover { color: var(--world); }
+  .lb-prose strong { font-weight: 600; color: var(--foreground); }
+  .lb-prose hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin-block: 2.5em;
+  }
+
+  /* The Scale Dial. A real range input, dressed as a measuring track. */
+  .lb-dial {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    height: 34px;
+    cursor: grab;
+  }
+  .lb-dial:active { cursor: grabbing; }
+  .lb-dial::-webkit-slider-runnable-track {
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, #f2efe9 55%, transparent),
+      color-mix(in srgb, #f2efe9 18%, transparent)
+    );
+  }
+  .lb-dial::-moz-range-track {
+    height: 2px;
+    border-radius: 2px;
+    background: color-mix(in srgb, #f2efe9 28%, transparent);
+  }
+  .lb-dial::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 34px;
+    height: 34px;
+    margin-top: -16px;
+    border-radius: 999px;
+    background: #f2efe9;
+    border: 9px solid var(--world);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.35);
+    transition: transform 200ms var(--ease-out-expo), border-color 500ms ease;
+  }
+  .lb-dial::-moz-range-thumb {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: #f2efe9;
+    border: 9px solid var(--world);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.35);
+  }
+  .lb-dial:hover::-webkit-slider-thumb,
+  .lb-dial:focus-visible::-webkit-slider-thumb { transform: scale(1.1); }
+  .lb-dial:focus-visible { outline: none; }
+  .lb-dial:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px color-mix(in srgb, #f2efe9 45%, transparent);
+  }
+  .lb-dial:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 4px color-mix(in srgb, #f2efe9 45%, transparent);
+  }
+
+  /* The index focuses: hovering one card recedes its siblings.
+     Pointer devices only — on touch there is no hover to recover from. */
+  @media (hover: hover) and (pointer: fine) {
+    .index-card {
+      transition: opacity 420ms var(--ease-out-expo);
+    }
+    .index-grid:hover .index-card {
+      opacity: 0.48;
+    }
+    .index-grid .index-card:hover,
+    .index-grid .index-card:focus-within {
+      opacity: 1;
+    }
+  }
+
+  .hide-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@keyframes lb-sheen {
+  100% { transform: translateX(100%); }
+}
+@keyframes lb-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+@keyframes lb-marquee-rev {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+  .stack-grid {
+    display: grid;
+    grid-template-areas: "stack";
+  }
+  .stack-grid > * { grid-area: stack; }
+}
+
+/* Motion is a garnish. If it is unwelcome, it disappears entirely. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* The card-to-product-page morph is driven from JS (components/motion/morph)
+   using the Web Animations API, not the View Transitions API — see the note in
+   that file for why. It checks prefers-reduced-motion itself and simply does
+   not play, so there is nothing to disable here. */
+
+/* The one bit of whimsy in the footer: a heartbeat, at rest most of the time. */
+@keyframes lb-heartbeat {
+  0%, 82%, 100% { transform: scale(1); }
+  86% { transform: scale(1.28); }
+  90% { transform: scale(0.96); }
+  94% { transform: scale(1.14); }
+}
+.lb-heart {
+  animation: lb-heartbeat 3.2s ease-in-out infinite;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-heart { animation: none; }
 }
