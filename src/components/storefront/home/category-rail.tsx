@@ -27,14 +27,15 @@ export type RailItem = {
  * reports where you are.
  *
  * Drag is implemented on top of native scroll rather than a transform, so
- * keyboard focus, wheel and trackpad panning, and snap all keep working for
- * free. The only thing drag adds is a 6px threshold that suppresses the click,
- * so a throw never navigates.
+ * keyboard focus and wheel and trackpad panning keep working for free. The
+ * only thing drag adds is a 6px threshold that suppresses the click, so a
+ * throw never navigates.
  *
- * Snap is `proximity`, not `mandatory` — mandatory yanks a long throw back to
- * the nearest card. And there is deliberately no `scroll-smooth`: it animates
- * every scrollLeft write, so the rail would lag behind the pointer for the
- * whole drag instead of tracking it.
+ * There is deliberately no `scroll-snap` and no `scroll-smooth`. Both fight a
+ * drag that moves the rail by writing `scrollLeft` directly — snap undoes the
+ * write, smooth animates it, and either way the rail stops tracking the
+ * pointer. Resting on a partial card is the intended state anyway: a card cut
+ * off at the edge is what tells you the row continues.
  */
 export function CategoryRail({
   items,
@@ -136,13 +137,23 @@ export function CategoryRail({
         onPointerCancel={endDrag}
         onClickCapture={onClickCapture}
         className={cn(
-          "rail-fade hide-scrollbar snap-x snap-proximity overflow-x-auto overscroll-x-contain",
+          // NO scroll-snap. It was added here to make a stray `snap-start`
+          // mean something, and it broke the drag: the browser re-snaps every
+          // imperative scrollLeft write, so the rail stopped tracking the
+          // pointer. Measured on the live rail — writing 8px jumped to 40, and
+          // writes of 16 through 80 moved it not at all.
+          //
+          // Disabling snap only for the drag fixed the tracking but made the
+          // release spring backwards (136 -> 56). Snap is simply the wrong
+          // idea here: this rail is built to rest on a partial card, because a
+          // cut-off card at the edge is what says the row continues.
+          "rail-fade hide-scrollbar overflow-x-auto overscroll-x-contain",
           dragging ? "cursor-grabbing select-none" : "md:cursor-grab"
         )}
       >
         <ul className="index-grid flex w-max gap-4 px-5 md:gap-5 md:px-10 xl:px-14">
           {items.map((it) => (
-            <li key={it.slug} className="snap-start">
+            <li key={it.slug}>
               <Link
                 href={it.href}
                 draggable={false}
